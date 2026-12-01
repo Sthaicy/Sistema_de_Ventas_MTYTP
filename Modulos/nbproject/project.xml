@@ -6,6 +6,10 @@
             <name>ModuloLiveAdj_copia</name>
             <source-roots>
                 <root id="src.dir"/>
+                <root id="src.modulo02.dir"/>
+                <root id="src.modulo03.dir"/>
+                <root id="src.modulo04.dir"/>
+                <root id="src.modulo05.dir"/>
             </source-roots>
             <test-roots>
                 <root id="test.src.dir"/>

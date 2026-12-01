@@ -1,0 +1,13 @@
+{
+    "java.project.sourcePaths": [
+        "modulo_01/src",
+        "modulo_02/src",
+        "modulo_03/src",
+        "modulo_04/src",
+        "modulo_05/src"
+    ],
+    "java.project.referencedLibraries": [
+        "Modulos/lib/*.jar"
+    ],
+    "java.project.outputPath": "Modulos/build/classes"
+}

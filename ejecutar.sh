@@ -8,10 +8,11 @@ cd "$(dirname "$0")/Modulos"
 
 CP="lib/mysql-connector-j-9.4.0.jar:lib/jcalendar-1.4.jar"
 OUT="build/classes"
+SOURCE_DIRS=(../modulo_01/src ../modulo_02/src ../modulo_03/src ../modulo_04/src ../modulo_05/src)
 mkdir -p "$OUT"
 
-echo ">> Compilando $(find src -name '*.java' | wc -l) archivos Java..."
-find src -name '*.java' > /tmp/fuentes_sistema_ventas.txt
+echo ">> Compilando $(find "${SOURCE_DIRS[@]}" -name '*.java' | wc -l) archivos Java..."
+find "${SOURCE_DIRS[@]}" -name '*.java' > /tmp/fuentes_sistema_ventas.txt
 javac -encoding UTF-8 -nowarn -cp "$CP" -d "$OUT" @/tmp/fuentes_sistema_ventas.txt
 echo ">> Compilacion OK."
 
