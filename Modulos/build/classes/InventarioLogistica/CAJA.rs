@@ -1,4 +1,0 @@
-CAJA$2
-CAJA$1
-CAJA
-CAJA$3

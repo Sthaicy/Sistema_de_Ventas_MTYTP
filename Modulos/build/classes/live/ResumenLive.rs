@@ -1,2 +1,0 @@
-ResumenLive
-ResumenLive$1

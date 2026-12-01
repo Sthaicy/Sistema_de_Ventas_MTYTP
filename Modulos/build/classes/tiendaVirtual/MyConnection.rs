@@ -1,1 +1,0 @@
-TiendaVirtual.MyConnection
