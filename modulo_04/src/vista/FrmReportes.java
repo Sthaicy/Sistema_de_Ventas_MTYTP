@@ -19,6 +19,12 @@ public class FrmReportes extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        lblDesde = new javax.swing.JLabel("Desde:");
+        lblHasta = new javax.swing.JLabel("Hasta:");
+        lblCategoria = new javax.swing.JLabel("Categoría:");
+        lblCanal = new javax.swing.JLabel("Canal:");
+        lblTipo = new javax.swing.JLabel("Reporte:");
+        lblNumero = new javax.swing.JLabel("N.º venta o live:");
         lblFiltros = new javax.swing.JLabel();
         lblFiltros.setText("Fechas AAAA-MM-DD. Categoría y canal se aplican a todas las consultas.");
         txtDesde = new javax.swing.JTextField();
@@ -42,29 +48,126 @@ public class FrmReportes extends javax.swing.JFrame {
         scrolltabla = new javax.swing.JScrollPane();
         scrolltabla.setViewportView(tabla);
         btnExportar = new javax.swing.JButton();
-        btnExportar.setText("Guardar reporte HTML para imprimir o PDF");
+        btnExportar.setText("Guardar reporte");
         btnExportar.addActionListener(this::exportarActionPerformed);
         txtNumero = new javax.swing.JTextField();
         txtNumero.setToolTipText("Número de venta o live");
         txtNumero.setText("");
         btnVenta = new javax.swing.JButton();
-        btnVenta.setText("Comprobante del número de venta indicado");
+        btnVenta.setText("Comprobante de venta");
         btnVenta.addActionListener(this::ventaActionPerformed);
         btnLive = new javax.swing.JButton();
-        btnLive.setText("Resumen del número de live indicado");
+        btnLive.setText("Resumen de live");
         btnLive.addActionListener(this::liveActionPerformed);
         btnVolver = new javax.swing.JButton();
         btnVolver.setText("Volver al menú");
         btnVolver.addActionListener(this::volverActionPerformed);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("FrmReportes");
+        setTitle("Reportes y comprobantes");
+        lblFiltros.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        txtDesde.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        txtHasta.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        cmbCategoria.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        cmbCanal.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        cmbTipo.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnConsultar.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblResumen.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnExportar.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        txtNumero.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnVenta.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnLive.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        btnVolver.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblDesde.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblHasta.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblCategoria.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblCanal.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblTipo.setFont(new java.awt.Font("Segoe UI", 0, 14));
+        lblNumero.setFont(new java.awt.Font("Segoe UI", 0, 14));
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(12)
-            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addComponent(lblFiltros,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(txtDesde,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(txtHasta,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(cmbCategoria,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(cmbCanal,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(cmbTipo,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(btnConsultar,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(lblResumen,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(scrolltabla,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(btnExportar,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(txtNumero,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(btnVenta,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(btnLive,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE).addComponent(btnVolver,javax.swing.GroupLayout.DEFAULT_SIZE,760,Short.MAX_VALUE)).addGap(12)));
-        layout.setVerticalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createSequentialGroup().addGap(12)
-                .addComponent(lblFiltros,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(txtDesde,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(txtHasta,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(cmbCategoria,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(cmbCanal,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(cmbTipo,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(btnConsultar,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(lblResumen,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(scrolltabla,javax.swing.GroupLayout.PREFERRED_SIZE,180,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(btnExportar,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(txtNumero,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(btnVenta,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(btnLive,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addComponent(btnVolver,javax.swing.GroupLayout.PREFERRED_SIZE,24,javax.swing.GroupLayout.PREFERRED_SIZE).addGap(6).addGap(4)));
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(lblFiltros, 0, 820, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(txtDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(lblHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(txtHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(lblCanal, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(cmbCanal, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblResumen, 0, 820, Short.MAX_VALUE)
+                    .addComponent(scrolltabla, 0, 820, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblNumero, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(txtNumero, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnVenta, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(btnLive, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(btnExportar, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10)
+                        .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18)));
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(18)
+                .addComponent(lblFiltros, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtHasta, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbCategoria, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCanal, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbCanal, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnConsultar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10)
+                .addComponent(lblResumen, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10)
+                .addComponent(scrolltabla, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblNumero, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtNumero, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnVenta, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnLive, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnExportar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10)
+                .addGap(8)));
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -123,6 +226,12 @@ public class FrmReportes extends javax.swing.JFrame {
     }//GEN-LAST:event_volverActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel lblDesde;
+    private javax.swing.JLabel lblHasta;
+    private javax.swing.JLabel lblCategoria;
+    private javax.swing.JLabel lblCanal;
+    private javax.swing.JLabel lblTipo;
+    private javax.swing.JLabel lblNumero;
     private javax.swing.JLabel lblFiltros;
     private javax.swing.JTextField txtDesde;
     private javax.swing.JTextField txtHasta;

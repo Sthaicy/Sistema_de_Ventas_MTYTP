@@ -9,5 +9,5 @@
     "java.project.referencedLibraries": [
         "Modulos/lib/*.jar"
     ],
-    "java.project.outputPath": "Modulos/build/classes"
+    "java.project.outputPath": ".vscode/classes"
 }
