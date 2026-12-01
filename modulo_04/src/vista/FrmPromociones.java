@@ -44,6 +44,9 @@ public class FrmPromociones extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
@@ -110,7 +113,7 @@ public class FrmPromociones extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel2.setText("ID:");
 
@@ -421,7 +424,7 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -438,8 +441,8 @@ public class FrmPromociones extends javax.swing.JFrame {
                 .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(237, 237, 237))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
@@ -451,7 +454,7 @@ public class FrmPromociones extends javax.swing.JFrame {
                 .addGap(3, 3, 3)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 635, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -727,7 +730,11 @@ public class FrmPromociones extends javax.swing.JFrame {
         txtPrioridad.setText(String.valueOf(promocion.getPrioridad()));
         chkActivo.setSelected(promocion.isActivo());
 
+        cmbModoAplicacion.setSelectedItem(promocion.getModoAplicacion());
+        cmbAplicarA.setSelectedItem(promocion.getAlcance());
         configurarTipoPromocion();
+        txtPrecioCombo.setText(String.valueOf(promocion.getPrecioCombo()));
+        cargarAplicacionPromocion(idPromocion,promocion.getAlcance());
         btnGuardar.setEnabled(false);
         btnModificar.setEnabled(true);
         btnEliminar.setEnabled(true);
@@ -770,7 +777,7 @@ public class FrmPromociones extends javax.swing.JFrame {
         promocion.setDescripcion(txtDescripcion.getText().trim());
         promocion.setTipo(cmbTipo.getSelectedItem().toString());
 
-        promocion.setValor(Double.parseDouble(txtValor.getText().trim()));
+        promocion.setValor(txtValor.getText().trim().isEmpty() ? 0 : Double.parseDouble(txtValor.getText().trim()));
 
         double montoMinimo = 0;
 
@@ -989,36 +996,12 @@ public class FrmPromociones extends javax.swing.JFrame {
     }//GEN-LAST:event_btnNuevoActionPerformed
    
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-
-        if (!validarFormulario()) {
-            return;
-        }
-
+        if (!validarFormulario()) return;
         try {
-            Promocion promocion = obtenerPromocionFormulario();
-
-            int idPromocion = promocionDAO.insertar(promocion);
-
-            if (idPromocion == -1) {
-                JOptionPane.showMessageDialog(this, "No se pudo registrar la promoción.");
-                return;
-            }
-
-            boolean guardado = guardarAplicacionPromocion(idPromocion);
-
-            if (guardado) {
-                JOptionPane.showMessageDialog(this, "Promoción registrada correctamente.");
-            } else {
-                JOptionPane.showMessageDialog(this,
-                    "La promoción se registró, pero hubo un problema al guardar sus relaciones.");
-            }
-
-            cargarPromociones();
-            limpiarFormulario();
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al guardar: " + e.getMessage());
-        }
+            promocionDAO.guardarCompleta(obtenerPromocionFormulario(),modeloElementos,false);
+            JOptionPane.showMessageDialog(this,"Promoción y relaciones guardadas.");
+            cargarPromociones(); limpiarFormulario();
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void cmbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoActionPerformed
@@ -1031,53 +1014,12 @@ public class FrmPromociones extends javax.swing.JFrame {
     }//GEN-LAST:event_txtIdPromocionActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        if (txtIdPromocion.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Seleccione una promoción.");
-            return;
-        }
-
-        if (!validarFormulario()) {
-            return;
-        }
-
-        int respuesta = JOptionPane.showConfirmDialog(
-            this,
-            "¿Desea guardar los cambios?",
-            "Confirmar modificación",
-            JOptionPane.YES_NO_OPTION
-        );
-
-        if (respuesta != JOptionPane.YES_OPTION) {
-            return;
-        }
-
+        if (!validarFormulario()) return;
         try {
-            Promocion promocion = obtenerPromocionFormulario();
-
-            if (!promocionDAO.actualizar(promocion)) {
-                JOptionPane.showMessageDialog(this, "No se pudo modificar la promoción.");
-                return;
-            }
-
-            promocionDAO.eliminarRelaciones(promocion.getIdPromocion());
-
-            boolean guardado = guardarAplicacionPromocion(
-                promocion.getIdPromocion()
-            );
-
-            if (guardado) {
-                JOptionPane.showMessageDialog(this, "Promoción modificada correctamente.");
-            } else {
-                JOptionPane.showMessageDialog(this,
-                    "La promoción se modificó, pero hubo un problema al guardar sus relaciones.");
-            }
-
-            cargarPromociones();
-            limpiarFormulario();
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al modificar: " + e.getMessage());
-        }
+            promocionDAO.guardarCompleta(obtenerPromocionFormulario(),modeloElementos,true);
+            JOptionPane.showMessageDialog(this,"Promoción y relaciones guardadas.");
+            cargarPromociones(); limpiarFormulario();
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
@@ -1166,6 +1108,10 @@ public class FrmPromociones extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new FrmPromociones().setVisible(true));
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAgregarElemento;
     private javax.swing.JButton btnEliminar;
@@ -1218,5 +1164,6 @@ public class FrmPromociones extends javax.swing.JFrame {
     private javax.swing.JTextField txtPrecioCombo;
     private javax.swing.JTextField txtPrioridad;
     private javax.swing.JTextField txtValor;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

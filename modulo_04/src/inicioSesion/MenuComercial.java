@@ -65,6 +65,9 @@ public class MenuComercial extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnReportes = new javax.swing.JButton();
+        btnReportes.setText("Reportes y comprobantes");
+        btnReportes.addActionListener(this::btnReportesActionPerformed);
 
         jButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
@@ -88,7 +91,7 @@ public class MenuComercial extends javax.swing.JFrame {
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setText("MENÚ ANFITRIÓN");
+        jLabel1.setText("MENÚ COMERCIAL");
 
         jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton4.setText("SALIR");
@@ -99,7 +102,7 @@ public class MenuComercial extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -115,8 +118,8 @@ public class MenuComercial extends javax.swing.JFrame {
                             .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 190, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jButton4))))
                 .addContainerGap(50, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnReportes, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(16, Short.MAX_VALUE)
@@ -132,7 +135,7 @@ public class MenuComercial extends javax.swing.JFrame {
                 .addGap(36, 36, 36)
                 .addComponent(jButton4)
                 .addGap(21, 21, 21))
-        );
+        ).addGap(8).addComponent(btnReportes).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -141,7 +144,6 @@ public class MenuComercial extends javax.swing.JFrame {
         FrmCupones ventana = new FrmCupones();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();  
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -149,7 +151,6 @@ public class MenuComercial extends javax.swing.JFrame {
         FrmPromociones ventana = new FrmPromociones();
        ventana.setLocationRelativeTo(null);
        ventana.setVisible(true);
-       this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
@@ -157,15 +158,16 @@ public class MenuComercial extends javax.swing.JFrame {
         FrmReglasPromocion ventana = new FrmReglasPromocion();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        integracion.Sesion.limpiar();
         LoginUsuario login = new LoginUsuario();
         login.setLocationRelativeTo(null);
         login.setVisible(true);
-        this.dispose();
+        dispose();
+
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
@@ -194,6 +196,10 @@ public class MenuComercial extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new MenuComercial(0).setVisible(true));
     }
 
+    private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
+        new vista.FrmReportes().setVisible(true);
+    }//GEN-LAST:event_btnReportesActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -201,5 +207,6 @@ public class MenuComercial extends javax.swing.JFrame {
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton btnReportes;
     // End of variables declaration//GEN-END:variables
 }

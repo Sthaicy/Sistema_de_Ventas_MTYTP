@@ -81,7 +81,7 @@ public class GestionLive {
                 + "LEFT JOIN apartados a "
                 + "ON lp.id_live = a.id_live "
                 + "AND lp.id_producto = a.id_producto "
-                + "AND a.estado = 'ACTIVO' "
+                + "AND a.estado = 'ACTIVO' AND a.fecha_expiracion>NOW() "
                 + "WHERE lp.id_live = ? "
                 + "AND lp.id_producto = ? "
                 + "GROUP BY lp.cantidad";
@@ -163,14 +163,16 @@ public class GestionLive {
 
             // Bloquear el Live para evitar compras simultáneas.
             String sqlEstado =
-                "SELECT estado FROM lives "
+                "SELECT estado,id_anfitrion FROM lives "
               + "WHERE id_live = ? FOR UPDATE";
 
             try (PreparedStatement psEstado = conn.prepareStatement(sqlEstado)) {
                 psEstado.setInt(1, idLive);
 
                 try (ResultSet rs = psEstado.executeQuery()) {
-                    if (!rs.next() || !"EN_CURSO".equals(rs.getString("estado"))) {
+                    if (cierreManual) integracion.Sesion.exigir("ANFITRION","ADMINISTRADOR");
+                    if (!rs.next() || !"EN_CURSO".equals(rs.getString("estado"))
+                            || (cierreManual && !integracion.Sesion.rol.equals("ADMINISTRADOR") && rs.getInt("id_anfitrion")!=integracion.Sesion.idUsuario)) {
                         conn.rollback();
                         return false;
                     }
@@ -201,24 +203,6 @@ public class GestionLive {
                 }
             }
 
-            // Registrar las salidas del inventario general.
-            String sqlStock =
-                "INSERT INTO movimientos_stock "
-              + "(id_producto, tipo_movimiento, cantidad, fecha_hora, motivo) "
-              + "SELECT dv.id_producto, 'SALIDA', SUM(dv.cantidad), "
-              + "NOW(), 'Venta de Live' "
-              + "FROM ventas v "
-              + "INNER JOIN detalle_ventas dv "
-              + "ON v.id_venta = dv.id_venta "
-              + "WHERE v.id_live = ? "
-              + "AND v.canal = 'LIVE' "
-              + "GROUP BY dv.id_producto";
-
-            try (PreparedStatement psStock = conn.prepareStatement(sqlStock)) {
-                psStock.setInt(1, idLive);
-                psStock.executeUpdate();
-            }
-
             // Liberar apartados que todavía estén activos.
             String sqlApartados =
                 "UPDATE apartados "
@@ -231,6 +215,7 @@ public class GestionLive {
                 psApartados.executeUpdate();
             }
 
+            if (cierreManual) integracion.DatosSistema.auditar(conn,"CERRAR","lives",idLive,"Cierre manual");
             conn.commit();
             return true;
 

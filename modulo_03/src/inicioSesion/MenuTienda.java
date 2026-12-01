@@ -62,6 +62,9 @@ public class MenuTienda extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnPedidos = new javax.swing.JButton();
+        btnPedidos.setText("Gestionar pedidos y entregas");
+        btnPedidos.addActionListener(this::btnPedidosActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
@@ -81,7 +84,7 @@ public class MenuTienda extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -95,8 +98,8 @@ public class MenuTienda extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel1)
                 .addGap(73, 73, 73))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnPedidos, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
@@ -106,7 +109,7 @@ public class MenuTienda extends javax.swing.JFrame {
                 .addGap(191, 191, 191)
                 .addComponent(jButton4)
                 .addContainerGap())
-        );
+        ).addGap(8).addComponent(btnPedidos).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -144,9 +147,14 @@ public class MenuTienda extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new MenuTienda(0).setVisible(true));
     }
 
+    private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
+        new TiendaVirtual.FrmPedidos().setVisible(true);
+    }//GEN-LAST:event_btnPedidosActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton btnPedidos;
     // End of variables declaration//GEN-END:variables
 }

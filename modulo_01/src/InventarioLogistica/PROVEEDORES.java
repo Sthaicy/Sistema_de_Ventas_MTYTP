@@ -28,6 +28,9 @@ public class PROVEEDORES extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -43,7 +46,7 @@ public class PROVEEDORES extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("REGISTRO DE PROVEEDOR ");
 
@@ -83,7 +86,7 @@ public class PROVEEDORES extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -111,8 +114,8 @@ public class PROVEEDORES extends javax.swing.JFrame {
                         .addGap(119, 119, 119)
                         .addComponent(jButton2)))
                 .addContainerGap(57, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(15, 15, 15)
@@ -142,7 +145,7 @@ public class PROVEEDORES extends javax.swing.JFrame {
                     .addComponent(jButton1)
                     .addComponent(jButton2))
                 .addContainerGap(112, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -160,6 +163,7 @@ String sql = "INSERT INTO proveedores "
         + "VALUES (?, ?, ?, ?, ?)";
 
 try {
+    integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
     Connection cn = CONEXION.conectar();
 
     PreparedStatement ps = cn.prepareStatement(sql);
@@ -171,6 +175,7 @@ try {
     ps.setString(5, direccion);
 
     ps.executeUpdate();
+    integracion.DatosSistema.auditar(cn,"CREAR","proveedores",0,"Registro desde inventario");
 
     JOptionPane.showMessageDialog(this,
             "Proveedor registrado correctamente");
@@ -230,6 +235,10 @@ JOptionPane.showMessageDialog(this,
         });
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -244,5 +253,6 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JTextField jTextField5;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

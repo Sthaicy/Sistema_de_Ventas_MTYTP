@@ -193,6 +193,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
                 + "(id_usuario, id_rol) VALUES (?, ?)";
 
         try {
+            integracion.Sesion.exigir("ADMINISTRADOR");
             conn.setAutoCommit(false);
 
             PreparedStatement psUsuario = conn.prepareStatement(
@@ -218,6 +219,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
 
             psRol.executeUpdate();
 
+            integracion.DatosSistema.auditar(conn,"GUARDAR_CUENTA","usuarios",idUsuario,"Administración de cuentas");
             conn.commit();
 
             JOptionPane.showMessageDialog(this,
@@ -340,6 +342,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
         try {
             int idRol = obtenerIdRol();
 
+            integracion.Sesion.exigir("ADMINISTRADOR");
             conn.setAutoCommit(false);
 
             PreparedStatement psUsuario = conn.prepareStatement(sqlUsuario);
@@ -367,6 +370,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
             psRol.setInt(2, idRol);
             psRol.executeUpdate();
 
+            integracion.DatosSistema.auditar(conn,"GUARDAR_CUENTA","usuarios",idUsuarioSeleccionado,"Administración de cuentas");
             conn.commit();
 
             psUsuario.close();
@@ -480,9 +484,11 @@ public class AdminUsuarios extends javax.swing.JFrame {
                 + "WHERE id_usuario = ?";
 
         try {
+            integracion.Sesion.exigir("ADMINISTRADOR");
             PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, idUsuarioSeleccionado);
             ps.executeUpdate();
+            integracion.DatosSistema.auditar(conn,"ESTADO_CUENTA","usuarios",idUsuarioSeleccionado,"Activación o desactivación");
             ps.close();
 
             JOptionPane.showMessageDialog(this,
@@ -528,10 +534,12 @@ public class AdminUsuarios extends javax.swing.JFrame {
                 + "WHERE id_usuario = ?";
 
         try {
+            integracion.Sesion.exigir("ADMINISTRADOR");
             PreparedStatement ps = conn.prepareStatement(sql);
 
             ps.setInt(1, idUsuarioSeleccionado);
             ps.executeUpdate();
+            integracion.DatosSistema.auditar(conn,"ESTADO_CUENTA","usuarios",idUsuarioSeleccionado,"Activación o desactivación");
 
             ps.close();
 
@@ -554,6 +562,9 @@ public class AdminUsuarios extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -570,7 +581,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
         jButton5 = new javax.swing.JButton();
         jPasswordField1 = new javax.swing.JPasswordField();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("ADMINISTRACIÓN DE USUARIOS");
 
@@ -616,7 +627,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
@@ -653,8 +664,8 @@ public class AdminUsuarios extends javax.swing.JFrame {
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 43, Short.MAX_VALUE)
                                         .addComponent(jButton5)))))))
                 .addGap(0, 12, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
@@ -679,7 +690,7 @@ public class AdminUsuarios extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(41, 41, 41))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -747,6 +758,10 @@ public class AdminUsuarios extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new AdminUsuarios(0).setVisible(true));
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -762,5 +777,6 @@ public class AdminUsuarios extends javax.swing.JFrame {
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField5;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

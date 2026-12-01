@@ -80,7 +80,7 @@ public class VentasLiveUsuario extends javax.swing.JFrame {
                    + "WHERE id_cliente = ?";
 
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setInt(1, idUsuario);
+            ps.setInt(1, integracion.Sesion.idCliente);
 
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
@@ -156,7 +156,7 @@ public class VentasLiveUsuario extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("DIRECTO NRO");
 
@@ -251,7 +251,7 @@ public class VentasLiveUsuario extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        MenuAnfitrion menu = new MenuAnfitrion(idUsuario);
+        inicioSesion.MenuCliente menu = new inicioSesion.MenuCliente(idUsuario);
         menu.setVisible(true);
         this.dispose();
         // TODO add your handling code here:

@@ -64,6 +64,15 @@ public class MenuAdmin extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnInventario = new javax.swing.JButton();
+        btnInventario.setText("Supervisar inventario");
+        btnInventario.addActionListener(this::btnInventarioActionPerformed);
+        btnReportes = new javax.swing.JButton();
+        btnReportes.setText("Supervisar reportes");
+        btnReportes.addActionListener(this::btnReportesActionPerformed);
+        btnPedidos = new javax.swing.JButton();
+        btnPedidos.setText("Supervisar pedidos");
+        btnPedidos.addActionListener(this::btnPedidosActionPerformed);
 
         jButton1 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
@@ -99,7 +108,7 @@ public class MenuAdmin extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -122,8 +131,8 @@ public class MenuAdmin extends javax.swing.JFrame {
                                 .addGap(6, 6, 6)
                                 .addComponent(jButton3)))))
                 .addContainerGap(36, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnPedidos, javax.swing.GroupLayout.Alignment.CENTER)).addComponent(btnReportes, javax.swing.GroupLayout.Alignment.CENTER)).addComponent(btnInventario, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(layout.createSequentialGroup().addGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(28, Short.MAX_VALUE)
@@ -139,7 +148,7 @@ public class MenuAdmin extends javax.swing.JFrame {
                 .addGap(29, 29, 29)
                 .addComponent(jButton4)
                 .addGap(36, 36, 36))
-        );
+        ).addGap(8).addComponent(btnPedidos).addGap(12)).addGap(8).addComponent(btnReportes).addGap(12)).addGap(8).addComponent(btnInventario).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -148,18 +157,15 @@ public class MenuAdmin extends javax.swing.JFrame {
         AdminUsuarios admin = new AdminUsuarios(id);
         admin.setLocationRelativeTo(null);
         admin.setVisible(true);
-        this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-       
-        // TODO add your handling code here:
+        new Admin.FrmParametros().setVisible(true);
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        
-        // TODO add your handling code here:
+        new Admin.FrmAuditoria().setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
@@ -167,6 +173,7 @@ public class MenuAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        integracion.Sesion.limpiar();
         LoginUsuario login = new LoginUsuario();
         login.setLocationRelativeTo(null);
         login.setVisible(true);
@@ -199,6 +206,18 @@ public class MenuAdmin extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new MenuAdmin(0).setVisible(true));
     }
 
+    private void btnPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPedidosActionPerformed
+        new TiendaVirtual.FrmPedidos().setVisible(true);
+    }//GEN-LAST:event_btnPedidosActionPerformed
+
+    private void btnReportesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportesActionPerformed
+        new vista.FrmReportes().setVisible(true);
+    }//GEN-LAST:event_btnReportesActionPerformed
+
+    private void btnInventarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnInventarioActionPerformed
+        new MenuAlmacen(integracion.Sesion.idUsuario).setVisible(true);
+    }//GEN-LAST:event_btnInventarioActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -206,5 +225,8 @@ public class MenuAdmin extends javax.swing.JFrame {
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JTextField jTextField1;
+    private javax.swing.JButton btnPedidos;
+    private javax.swing.JButton btnReportes;
+    private javax.swing.JButton btnInventario;
     // End of variables declaration//GEN-END:variables
 }

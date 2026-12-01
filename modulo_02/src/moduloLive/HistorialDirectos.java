@@ -60,7 +60,7 @@ public class HistorialDirectos extends javax.swing.JFrame {
                     + "FROM lives l "
                     + "LEFT JOIN ventas v "
                     + "ON l.id_live = v.id_live "
-                    + "AND v.canal = 'LIVE' "
+                    + "AND v.canal = 'LIVE' AND v.estado IN ('CONFIRMADA','Y') "
                     + "WHERE l.id_anfitrion = ? "
                     + "AND l.estado = 'CERRADO' "
                     + "GROUP BY l.id_live, l.fecha, "
@@ -153,7 +153,7 @@ public class HistorialDirectos extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("HISTORIAL DIRECTOS");

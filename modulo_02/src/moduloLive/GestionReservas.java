@@ -72,7 +72,7 @@ public class GestionReservas extends javax.swing.JFrame {
             model = new DefaultTableModel(null, titulos);
 
             try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                ps.setInt(1, idUsuario);
+                ps.setInt(1, integracion.Sesion.idCliente);
                 ps.setInt(2, idLive);
 
                 try (ResultSet rs = ps.executeQuery()) {
@@ -164,7 +164,7 @@ public class GestionReservas extends javax.swing.JFrame {
                     + "AND fecha_expiracion <= NOW()";
 
             PreparedStatement ps = conn.prepareStatement(sql);
-            ps.setInt(1, idUsuario);
+            ps.setInt(1, integracion.Sesion.idCliente);
             ps.setInt(2, idLive);
 
             return ps.executeUpdate();
@@ -194,7 +194,7 @@ public class GestionReservas extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -319,7 +319,7 @@ public class GestionReservas extends javax.swing.JFrame {
 
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idApartado);
-            ps.setInt(2, idUsuario);
+            ps.setInt(2, integracion.Sesion.idCliente);
             ps.setInt(3, idLive);
 
             filas = ps.executeUpdate();
@@ -406,6 +406,14 @@ public class GestionReservas extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new GestionReservas(1,1).setVisible(true));
+    }
+
+    @Override
+    public void dispose() {
+        if (temporizador!=null) temporizador.stop();
+        try { if (conn!=null) conn.close(); }
+        catch (java.sql.SQLException e) { System.out.println(e.getMessage()); }
+        super.dispose();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

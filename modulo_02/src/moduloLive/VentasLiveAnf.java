@@ -31,6 +31,7 @@ public class VentasLiveAnf extends javax.swing.JFrame {
  private java.util.Map<Integer, Integer> filasReservas =
         new java.util.HashMap<>();
  
+    private int contadorActualizacion;
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentasLiveAnf.class.getName());
 
     /**
@@ -164,7 +165,7 @@ public class VentasLiveAnf extends javax.swing.JFrame {
             + "INNER JOIN productos p "
             + "ON dv.id_producto = p.id_producto "
             + "WHERE v.id_live = ? "
-            + "AND v.canal = 'LIVE' "
+            + "AND v.canal = 'LIVE' AND v.estado IN ('CONFIRMADA','Y') "
 
             + "UNION ALL "
             + "SELECT "
@@ -275,6 +276,11 @@ public class VentasLiveAnf extends javax.swing.JFrame {
             temporizador.stop();
         }
         temporizador = new javax.swing.Timer(1000, e -> {
+            contadorActualizacion++;
+            if (contadorActualizacion>=5) {
+                contadorActualizacion=0;
+                cargarProductos(); cargarVentas(); return;
+            }
             boolean actualizarTabla = false;
 
             for (Integer idApartado :
@@ -341,7 +347,7 @@ public class VentasLiveAnf extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
 
@@ -569,6 +575,14 @@ public class VentasLiveAnf extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new VentasLiveAnf(1,1).setVisible(true));
+    }
+
+    @Override
+    public void dispose() {
+        if (temporizador!=null) temporizador.stop();
+        try { if (conn!=null) conn.close(); }
+        catch (java.sql.SQLException e) { System.out.println(e.getMessage()); }
+        super.dispose();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

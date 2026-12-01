@@ -41,6 +41,9 @@ public class FrmCupones extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -68,7 +71,7 @@ public class FrmCupones extends javax.swing.JFrame {
         btnModificar = new javax.swing.JButton();
         btnDesactivar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Times New Roman", 1, 18)); // NOI18N
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -121,7 +124,7 @@ public class FrmCupones extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -186,8 +189,8 @@ public class FrmCupones extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(btnDesactivar, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(15, 15, 15))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(15, 15, 15)
@@ -237,7 +240,7 @@ public class FrmCupones extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(20, 20, 20))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -406,7 +409,7 @@ public class FrmCupones extends javax.swing.JFrame {
     private void limpiarFormulario() {
         txtIdCupon.setText("");
         txtIdPromocion.setText("");
-        txtCodigo.setText("");
+        txtCodigo.setText("CUP-"+System.currentTimeMillis());
         txtLimiteGlobal.setText("");
         txtLimiteCliente.setText("");
         txtMontoMinimo.setText("");
@@ -534,6 +537,10 @@ public class FrmCupones extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new FrmCupones().setVisible(true));
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDesactivar;
     private javax.swing.JButton btnGuardar;
@@ -560,5 +567,6 @@ public class FrmCupones extends javax.swing.JFrame {
     private javax.swing.JTextField txtLimiteCliente;
     private javax.swing.JTextField txtLimiteGlobal;
     private javax.swing.JTextField txtMontoMinimo;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

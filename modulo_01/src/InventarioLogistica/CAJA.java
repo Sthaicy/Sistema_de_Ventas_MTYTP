@@ -18,6 +18,7 @@ public class CAJA extends javax.swing.JFrame {
      */
     public CAJA() {
         initComponents();
+        integracion.Catalogos.cargar(jComboBox1,"SELECT id_proveedor,nombre FROM proveedores WHERE activo=1 ORDER BY nombre");
     }
 
     /**
@@ -28,6 +29,9 @@ public class CAJA extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -47,7 +51,7 @@ public class CAJA extends javax.swing.JFrame {
         jComboBox1 = new javax.swing.JComboBox<>();
         jComboBox2 = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("REGISTRO DE CAJA ");
 
@@ -91,11 +95,11 @@ public class CAJA extends javax.swing.JFrame {
 
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Proveedor 1", "Proveedor 2", "Proveedor 3" }));
 
-        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Recibida ", "En clasificacion ", "Clasificada" }));
+        jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "RECIBIDA", "EN_CLASIFICACION", "CLASIFICADA" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -139,8 +143,8 @@ public class CAJA extends javax.swing.JFrame {
                         .addGap(131, 131, 131)
                         .addComponent(jButton2)))
                 .addContainerGap(67, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(24, 24, 24)
@@ -178,7 +182,7 @@ public class CAJA extends javax.swing.JFrame {
                     .addComponent(jButton1)
                     .addComponent(jButton2))
                 .addContainerGap(66, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -198,11 +202,13 @@ String sql = "INSERT INTO cajas "
         + "VALUES (?, NOW(), ?, ?, ?, ?, ?)";
 
 try {
+    integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
+    if (Integer.parseInt(declarada)<=0 || Integer.parseInt(contada)<0) throw new SQLException("Revise las cantidades de la caja.");
+    if (!estado.equals("RECIBIDA")) throw new SQLException("Una caja nueva debe registrarse RECIBIDA.");
     Connection cn = CONEXION.conectar();
     PreparedStatement ps = cn.prepareStatement(sql);
 
-    ps.setInt(1, Integer.parseInt(
-            proveedor.replace("Proveedor ", "")));
+    ps.setInt(1, integracion.Catalogos.id(jComboBox1));
 
     ps.setString(2, guia);
     ps.setInt(3, Integer.parseInt(declarada));
@@ -211,6 +217,7 @@ try {
     ps.setString(6, observaciones);
 
     ps.executeUpdate();
+    integracion.DatosSistema.auditar(cn,"CREAR","cajas",0,"Recepción de caja");
 
     JOptionPane.showMessageDialog(this,
             "Caja registrada correctamente");
@@ -276,6 +283,10 @@ JOptionPane.showMessageDialog(this,
         });
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -294,5 +305,6 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JTextField jTextField3;
     private javax.swing.JTextField jTextField4;
     private javax.swing.JTextField jTextField5;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

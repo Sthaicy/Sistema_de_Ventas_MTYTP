@@ -2,3 +2,10 @@
 **/build/
 **/dist/
 **/nbproject/private/
+
+# Material de entrega y auxiliares: se mantienen fuera del repositorio.
+/documentacion/
+/base_datos/
+/pruebas/
+/entregables/
+/material_entrega/

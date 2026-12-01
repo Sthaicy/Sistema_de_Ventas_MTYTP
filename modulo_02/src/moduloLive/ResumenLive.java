@@ -52,7 +52,7 @@ public class ResumenLive extends javax.swing.JFrame {
                    + "FROM ventas v "
                    + "INNER JOIN detalle_ventas dv "
                    + "ON v.id_venta = dv.id_venta "
-                   + "WHERE v.id_live = ? AND v.canal = 'LIVE'";
+                   + "WHERE v.id_live = ? AND v.canal = 'LIVE' AND v.estado IN ('CONFIRMADA','Y')";
 
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idLive);
@@ -75,7 +75,7 @@ public class ResumenLive extends javax.swing.JFrame {
                    + "FROM ventas v "
                    + "INNER JOIN detalle_ventas dv "
                    + "ON v.id_venta = dv.id_venta "
-                   + "WHERE v.id_live = ? AND v.canal = 'LIVE'";
+                   + "WHERE v.id_live = ? AND v.canal = 'LIVE' AND v.estado IN ('CONFIRMADA','Y')";
 
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, idLive);
@@ -102,7 +102,7 @@ public class ResumenLive extends javax.swing.JFrame {
                    + "ON v.id_venta = dv.id_venta "
                    + "INNER JOIN productos p "
                    + "ON dv.id_producto = p.id_producto "
-                   + "WHERE v.id_live = ? AND v.canal = 'LIVE' "
+                   + "WHERE v.id_live = ? AND v.canal = 'LIVE' AND v.estado IN ('CONFIRMADA','Y') "
                    + "GROUP BY p.id_producto, p.nombre "
                    + "HAVING SUM(dv.cantidad) = ( "
                    + "    SELECT MAX(total) FROM ( "
@@ -110,7 +110,7 @@ public class ResumenLive extends javax.swing.JFrame {
                    + "        FROM ventas v2 "
                    + "        INNER JOIN detalle_ventas dv2 "
                    + "        ON v2.id_venta = dv2.id_venta "
-                   + "        WHERE v2.id_live = ? AND v2.canal = 'LIVE' "
+                   + "        WHERE v2.id_live = ? AND v2.canal = 'LIVE' AND v2.estado IN ('CONFIRMADA','Y') "
                    + "        GROUP BY dv2.id_producto "
                    + "    ) AS productos_vendidos "
                    + ") "
@@ -196,7 +196,7 @@ public class ResumenLive extends javax.swing.JFrame {
                    + "ON v.id_venta = dv.id_venta "
                    + "INNER JOIN productos p "
                    + "ON dv.id_producto = p.id_producto "
-                   + "WHERE v.id_live = ? AND v.canal = 'LIVE' "
+                   + "WHERE v.id_live = ? AND v.canal = 'LIVE' AND v.estado IN ('CONFIRMADA','Y') "
                    + "GROUP BY p.id_producto, p.nombre "
                    + "ORDER BY cantidad_total DESC";
 
@@ -263,7 +263,7 @@ public class ResumenLive extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(jTable1);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("RESUMEN DEL DIRECTO");

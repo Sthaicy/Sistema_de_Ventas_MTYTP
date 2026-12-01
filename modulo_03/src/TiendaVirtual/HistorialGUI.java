@@ -23,18 +23,17 @@ public class HistorialGUI extends javax.swing.JFrame {
     }
     
     public void actualizarHistorial(int idCliente) {
-        String[] titulos = {"Nro. Pedido", "Fecha", "Total (Bs.)", "Estado", "Modalidad"};
+        String[] titulos = {"Nro. Venta", "Fecha", "Total (Bs.)", "Estado", "Modalidad"};
         javax.swing.table.DefaultTableModel modeloHistorial = new javax.swing.table.DefaultTableModel(null, titulos){
             @Override
             public boolean isCellEditable(int fila, int col){
                 return false;
             }
         };
-        String sql = "SELECT p.id_pedido, p.fecha, p.total, p.estado, m.nombre AS modalidad " +
-                     "FROM pedidos p " +
-                     "JOIN modalidades_entrega m ON p.id_modalidad_entrega = m.id_modalidad_entrega " +
-                     "WHERE p.id_cliente = ? " +
-                     "ORDER BY p.fecha DESC";
+        String sql = "SELECT v.id_venta AS id_pedido,v.fecha_hora AS fecha,v.total,COALESCE(p.estado,v.estado) AS estado,"
+                + "CONCAT(v.canal,' / ',COALESCE(m.nombre,'Sin pedido')) AS modalidad FROM ventas v "
+                + "LEFT JOIN pedidos p ON p.id_pedido=v.id_pedido LEFT JOIN modalidades_entrega m ON m.id_modalidad_entrega=p.id_modalidad_entrega "
+                + "WHERE v.id_cliente=? ORDER BY v.fecha_hora DESC";
         try (Connection conn = MyConnection.getConnection();
             PreparedStatement pst = conn.prepareStatement(sql)) { 
             pst.setInt(1, idCliente);
@@ -59,9 +58,9 @@ public class HistorialGUI extends javax.swing.JFrame {
         String[] titulos = {"Producto", "Cantidad", "Precio Unitario (Bs.)", "Subtotal (Bs.)"};
         javax.swing.table.DefaultTableModel modeloDetalle = new javax.swing.table.DefaultTableModel(null, titulos);
         String sql = "SELECT p.nombre, dp.cantidad, dp.precio_unitario, dp.subtotal " +
-                     "FROM detalle_pedidos dp " +
+                     "FROM detalle_ventas dp " +
                      "JOIN productos p ON dp.id_producto = p.id_producto " +
-                     "WHERE dp.id_pedido = ?";
+                     "WHERE dp.id_venta = ?";
         try (Connection conn = MyConnection.getConnection();
             PreparedStatement pst = conn.prepareStatement(sql)) { 
             pst.setInt(1, idPedido);
@@ -78,7 +77,7 @@ public class HistorialGUI extends javax.swing.JFrame {
             javax.swing.JScrollPane scrollPane = new javax.swing.JScrollPane(tablaDetalle);
             scrollPane.setPreferredSize(new java.awt.Dimension(500, 200));
             javax.swing.JOptionPane.showMessageDialog(this, scrollPane, 
-                    "Detalle de Productos - Pedido Nro: " + idPedido, 
+                    "Detalle de Productos - Venta Nro: " + idPedido,
                     javax.swing.JOptionPane.INFORMATION_MESSAGE);
         } catch (Exception e) {
             e.printStackTrace();
@@ -94,13 +93,19 @@ public class HistorialGUI extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al catálogo");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
+        btnEstados = new javax.swing.JButton();
+        btnEstados.setText("Ver estados del pedido de la venta seleccionada");
+        btnEstados.addActionListener(this::btnEstadosActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Historial de Pedidos");
@@ -144,7 +149,7 @@ public class HistorialGUI extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -155,8 +160,8 @@ public class HistorialGUI extends javax.swing.JFrame {
                         .addGap(14, 14, 14)
                         .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(15, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnEstados, javax.swing.GroupLayout.Alignment.CENTER)).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
@@ -164,7 +169,7 @@ public class HistorialGUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(77, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnEstados).addGap(12)).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -207,10 +212,30 @@ public class HistorialGUI extends javax.swing.JFrame {
         java.awt.EventQueue.invokeLater(() -> new HistorialGUI().setVisible(true));
     }
 
+    private void btnEstadosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEstadosActionPerformed
+        try {
+            int fila=jTable1.getSelectedRow(); if (fila<0) throw new Exception("Seleccione una compra.");
+            int venta=((Number)jTable1.getValueAt(fila,0)).intValue();
+            try (java.sql.Connection cn=integracion.ConexionSistema.conectar(); java.sql.PreparedStatement ps=cn.prepareStatement("SELECT id_pedido FROM ventas WHERE id_venta=? AND id_cliente=?")) {
+                ps.setInt(1,venta); ps.setInt(2,integracion.Sesion.idCliente);
+                try (java.sql.ResultSet rs=ps.executeQuery()) {
+                    if (!rs.next() || rs.getObject(1)==null) throw new Exception("Esta compra histórica no tiene pedido asociado.");
+                    javax.swing.JOptionPane.showMessageDialog(this,new javax.swing.JScrollPane(new javax.swing.JTable(integracion.ServicioPedidos.historial(rs.getInt(1)))));
+                }
+            }
+        } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
+    }//GEN-LAST:event_btnEstadosActionPerformed
+
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JButton btnEstados;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

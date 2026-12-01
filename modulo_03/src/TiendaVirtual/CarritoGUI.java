@@ -47,8 +47,8 @@ public class CarritoGUI extends javax.swing.JFrame {
                     ciRetiraTextField.setText(clienteCiGlobal);
                     ciRetiraTextField.setEnabled(true);
                     nombreRetiraTextField.setEnabled(true);
-                    nombreRetiraTextField.setEditable(false);
-                    ciRetiraTextField.setEditable(false);
+                    nombreRetiraTextField.setEditable(true);
+                    ciRetiraTextField.setEditable(true);
                     if (modalidadSeleccionada.equalsIgnoreCase("PUNTO_Y_HORARIO")) {
                     puntoComboBox.setEnabled(true);
                     horarioComboBox.setEnabled(true);
@@ -183,7 +183,7 @@ public class CarritoGUI extends javax.swing.JFrame {
         idsHorarios.clear();
         javax.swing.DefaultComboBoxModel<String> modeloHorario = new javax.swing.DefaultComboBoxModel<>();
         String SQL = "SELECT id_horario, dia, hora_inicio, hora_fin, capacidad FROM horarios_entrega " +
-                     "WHERE id_punto = ? AND activo = 1 AND capacidad > 0";
+                     "WHERE id_punto = ? AND activo = 1 AND capacidad > 0 AND TIMESTAMP(dia,hora_inicio)>NOW()";
         try {
             PreparedStatement st = MyConnection.getConnection().prepareStatement(SQL);
             st.setInt(1, idPunto);
@@ -230,7 +230,7 @@ public class CarritoGUI extends javax.swing.JFrame {
         jLabel8 = new javax.swing.JLabel();
         puntoComboBox = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setText("Carrito de Compras");
@@ -479,119 +479,33 @@ public class CarritoGUI extends javax.swing.JFrame {
     }//GEN-LAST:event_eliminarButtonActionPerformed
 
     private void confirmarButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmarButtonActionPerformed
-        // TODO add your handling code here:
-        if (idCarritoActual == -1 || carritoTable.getRowCount() == 0) {
-        JOptionPane.showMessageDialog(this, "El carrito está vacío.", "Aviso", JOptionPane.WARNING_MESSAGE);
-        return;
-        }
-        // 1. Obtener y validar la modalidad de entrega seleccionada
-        String modalidadElegida = modalidadComboBox.getSelectedItem() != null ? modalidadComboBox.getSelectedItem().toString() : "";
-        int idModalidad = 1; // Por defecto RECOJO_EN_TIENDA
-        if (modalidadElegida.equalsIgnoreCase("DEPOSITO")) {
-            idModalidad = 2;
-        } else if (modalidadElegida.equalsIgnoreCase("PUNTO_Y_HORARIO")) {
-            idModalidad = 3;
-        }
-        String nombreRetira = nombreRetiraTextField.getText().trim();
-        String ciRetira = ciRetiraTextField.getText().trim();
-        Integer idHorarioElegido = null;
-        if (modalidadElegida.equalsIgnoreCase("PUNTO_Y_HORARIO")) {
-            int indexHorario = horarioComboBox.getSelectedIndex();
-            if (indexHorario >= 0 && indexHorario < idsHorarios.size()) {
-                idHorarioElegido = idsHorarios.get(indexHorario);
-            } else {
-                JOptionPane.showMessageDialog(this, "Debe seleccionar un horario válido de entrega.", "Validación", JOptionPane.WARNING_MESSAGE);
-                return;
+        try {
+            if (idCarritoActual<0 || carritoTable.getRowCount()==0) throw new Exception("El carrito está vacío.");
+            String modalidad=modalidadComboBox.getSelectedItem().toString();
+            String nombre=nombreRetiraTextField.getText().trim();
+            String ci=ciRetiraTextField.getText().trim();
+            Integer horario=null;
+            if (!modalidad.equals("DEPOSITO") && (nombre.isEmpty() || ci.isEmpty())) throw new Exception("Escriba nombre y CI de quien retira.");
+            if (modalidad.equals("PUNTO_Y_HORARIO")) {
+                int fila=horarioComboBox.getSelectedIndex();
+                if (fila<0) throw new Exception("Seleccione un horario.");
+                horario=idsHorarios.get(fila);
             }
-        }
-        // Validar datos de retiro si no es depósito
-        if (!modalidadElegida.equalsIgnoreCase("DEPOSITO") && (nombreRetira.equals("") || ciRetira.equals(""))) {
-            JOptionPane.showMessageDialog(this, "Debe ingresar el nombre y CI de la persona que retira.", "Validación", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-        String totalStr = totalTextField.getText().replace(",", ".");
-        double totalPedido = Double.parseDouble(totalStr);
-        int respuesta = JOptionPane.showConfirmDialog(this,
-            "Modalidad: " + modalidadElegida + "\nEl total del pedido es: Bs. " + totalStr + "\n¿Desea confirmar el pedido?",
-            "Confirmar Pedido",
-            JOptionPane.YES_NO_OPTION);
-        if (respuesta == JOptionPane.YES_OPTION) {
-            Connection conn = null;
-            try {
-                conn = MyConnection.getConnection();
-                conn.setAutoCommit(false); // Transacción segura
-                // 2. Insertar en pedidos incluyendo modalidad, nombre y CI de retiro
-                String sqlPedido = "INSERT INTO pedidos (id_cliente, estado, subtotal, costo_envio, total, id_modalidad_entrega, nombre_retira, ci_retira, id_horario) " +
-                        "VALUES (?, 'PENDIENTE', ?, 0.00, ?, ?, ?, ?, ?)";
-                int idPedidoGenerado = -1;
-                try (PreparedStatement pst = conn.prepareStatement(sqlPedido, PreparedStatement.RETURN_GENERATED_KEYS)) {
-                    pst.setInt(1, idClienteActual);
-                    pst.setDouble(2, totalPedido);
-                    pst.setDouble(3, totalPedido);
-                    pst.setInt(4, idModalidad);            
-                    if (modalidadElegida.equalsIgnoreCase("DEPOSITO")) {
-                        pst.setNull(5, java.sql.Types.VARCHAR);
-                        pst.setNull(6, java.sql.Types.VARCHAR);
-                    } else {
-                        pst.setString(5, nombreRetira);
-                        pst.setString(6, ciRetira);
-                    }            
-                    if (idHorarioElegido != null) {
-                        pst.setInt(7, idHorarioElegido);
-                    } else {
-                        pst.setNull(7, java.sql.Types.INTEGER);
-                    }
-                    pst.executeUpdate();
-                    ResultSet rsKeys = pst.getGeneratedKeys();
-                    if (rsKeys.next()) {
-                        idPedidoGenerado = rsKeys.getInt(1);
-                    }
-                }
-                // 3. Copiar los ítems del detalle_carrito hacia detalle_pedidos
-                String sqlDetalleCarrito = "SELECT id_producto, cantidad, precio_unitario FROM detalle_carrito WHERE id_carrito = ?";
-                String sqlInsertDetallePedido = "INSERT INTO detalle_pedidos (id_pedido, id_producto, cantidad, precio_unitario, subtotal) " +
-                                                "VALUES (?, ?, ?, ?, ?)";
-                try (PreparedStatement pstSel = conn.prepareStatement(sqlDetalleCarrito);
-                    PreparedStatement pstIns = conn.prepareStatement(sqlInsertDetallePedido)) {         
-                    pstSel.setInt(1, idCarritoActual);
-                    ResultSet rsDetalle = pstSel.executeQuery();
-                    while (rsDetalle.next()) {
-                        int idProd = rsDetalle.getInt("id_producto");
-                        int cant = rsDetalle.getInt("cantidad");
-                        double precioU = rsDetalle.getDouble("precio_unitario");
-                        double subTot = cant * precioU;
-                        pstIns.setInt(1, idPedidoGenerado);
-                        pstIns.setInt(2, idProd);
-                        pstIns.setInt(3, cant);
-                        pstIns.setDouble(4, precioU);
-                        pstIns.setDouble(5, subTot);
-                        pstIns.executeUpdate();
-                    }
-                }
-                // 4. Cambiar el estado del carrito a 'CONVERTIDO'
-                String sqlCerrarCarrito = "UPDATE carritos SET estado = 'CONVERTIDO' WHERE id_carrito = ?";
-                try (PreparedStatement pst = conn.prepareStatement(sqlCerrarCarrito)) {
-                    pst.setInt(1, idCarritoActual);
-                    pst.executeUpdate();
-                }
-                conn.commit(); // Confirmar transacción completa
-                JOptionPane.showMessageDialog(this, "¡Pedido confirmado con éxito! Nro de Pedido: " + idPedidoGenerado);    
-                this.dispose();
-                if (catalogoPadre != null) {
-                    catalogoPadre.actualizarTabla();
-                }
-            } catch (Exception e) {
-                if (conn != null) {
-                    try { conn.rollback(); } catch (SQLException ex) { ex.printStackTrace(); }
-                }
-                e.printStackTrace();
-                JOptionPane.showMessageDialog(this, "Error al procesar el pedido: " + e.getMessage());
-            } finally {
-                if (conn != null) {
-                    try { conn.close(); } catch (SQLException ex) { ex.printStackTrace(); }
-                }
+            java.util.ArrayList<modelo.LineaCompra> lineas;
+            double envio;
+            try (Connection cn=integracion.ConexionSistema.conectar()) {
+                lineas=integracion.ServicioCompra.carrito(cn,idCarritoActual,idClienteActual);
+                envio=integracion.ServicioCompra.envio(cn,modalidad);
             }
-        }
+            vista.FrmPago pago=new vista.FrmPago(this,lineas,idClienteActual,null,envio);
+            pago.setVisible(true);
+            if (!pago.confirmado) return;
+            int venta=integracion.ServicioCompra.comprarCarrito(idCarritoActual,idClienteActual,modalidad,nombre,ci,horario,
+                    pago.getCupon(),pago.getMetodo(),pago.getTransaccion(),pago.getMonto());
+            JOptionPane.showMessageDialog(this,"Pedido confirmado y pago simulado registrado. Venta #"+venta);
+            if (catalogoPadre!=null) catalogoPadre.actualizarTabla();
+            dispose();
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_confirmarButtonActionPerformed
     
     /*private void modalidadComboBoxItemStateChanged(java.awt.event.ItemEvent evt) {                                                 

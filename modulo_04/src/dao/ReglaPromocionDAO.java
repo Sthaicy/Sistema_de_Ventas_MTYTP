@@ -26,7 +26,10 @@ public class ReglaPromocionDAO {
             sentencia.setString(2, regla.getTipoRegla());
             sentencia.setInt(3, regla.getIdPromocionRelacionada());
             sentencia.setString(4, regla.getDescripcion());
-            return sentencia.executeUpdate() > 0;
+            integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
+            boolean guardado=sentencia.executeUpdate()>0;
+            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","reglas_promocion",0,sql);
+            return guardado;
         } catch (Exception e) {
             System.out.println("Error al registrar regla: " + e.getMessage());
             return false;
@@ -78,7 +81,10 @@ public class ReglaPromocionDAO {
             sentencia.setInt(3, regla.getIdPromocionRelacionada());
             sentencia.setString(4, regla.getDescripcion());
             sentencia.setInt(5, regla.getIdRegla());
-            return sentencia.executeUpdate() > 0;
+            integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
+            boolean guardado=sentencia.executeUpdate()>0;
+            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","reglas_promocion",0,sql);
+            return guardado;
         } catch (Exception e) {
             System.out.println("Error al modificar regla: " + e.getMessage());
             return false;
@@ -91,7 +97,10 @@ public class ReglaPromocionDAO {
         try (Connection conexion = Conexion.conectar();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setInt(1, idRegla);
-            return sentencia.executeUpdate() > 0;
+            integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
+            boolean guardado=sentencia.executeUpdate()>0;
+            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","reglas_promocion",0,sql);
+            return guardado;
         } catch (Exception e) {
             System.out.println("Error al eliminar regla: " + e.getMessage());
             return false;

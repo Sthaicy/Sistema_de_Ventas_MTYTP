@@ -17,6 +17,8 @@ public class DETALLECAJA extends javax.swing.JFrame {
      */
     public DETALLECAJA() {
         initComponents();
+        integracion.Catalogos.cargar(jComboBox1,"SELECT id_caja,COALESCE(numero_guia,'Sin guía') FROM cajas ORDER BY id_caja DESC");
+        integracion.Catalogos.cargar(jComboBox2,"SELECT id_producto,nombre FROM productos WHERE activo=1 ORDER BY nombre");
     }
 
     /**
@@ -27,6 +29,9 @@ public class DETALLECAJA extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -44,7 +49,7 @@ public class DETALLECAJA extends javax.swing.JFrame {
         jComboBox2 = new javax.swing.JComboBox<>();
         jComboBox3 = new javax.swing.JComboBox<>();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("DETALLE DE CAJA ");
 
@@ -88,7 +93,7 @@ public class DETALLECAJA extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -119,8 +124,8 @@ public class DETALLECAJA extends javax.swing.JFrame {
                         .addGap(146, 146, 146)
                         .addComponent(jButton2)))
                 .addContainerGap(100, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(18, 18, 18)
@@ -154,7 +159,7 @@ public class DETALLECAJA extends javax.swing.JFrame {
                     .addComponent(jButton1)
                     .addComponent(jButton2))
                 .addContainerGap(107, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -174,14 +179,13 @@ String sql = "INSERT INTO detalle_caja "
         + "VALUES (?, ?, ?, ?, ?, ?)";
 
 try {
+    integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
     Connection cn = CONEXION.conectar();
     PreparedStatement ps = cn.prepareStatement(sql);
 
-    ps.setInt(1, Integer.parseInt(
-            caja.replace("Caja ", "")));
+    ps.setInt(1, integracion.Catalogos.id(jComboBox1));
 
-    ps.setInt(2, Integer.parseInt(
-            producto.replace("Producto ", "")));
+    ps.setInt(2, integracion.Catalogos.id(jComboBox2));
 
     ps.setInt(3, Integer.parseInt(declarada));
     ps.setInt(4, Integer.parseInt(contada));
@@ -189,6 +193,7 @@ try {
     ps.setString(6, observacion);
 
     ps.executeUpdate();
+    integracion.DatosSistema.auditar(cn,"CREAR","detalle_caja",0,"Registro desde inventario");
 
     JOptionPane.showMessageDialog(this,
             "Detalle de caja registrado correctamente");
@@ -253,6 +258,10 @@ JOptionPane.showMessageDialog(this,
         });
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -269,5 +278,6 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

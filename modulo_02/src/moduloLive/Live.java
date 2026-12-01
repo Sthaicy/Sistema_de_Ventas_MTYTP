@@ -169,7 +169,7 @@ private int idAnfitrion;
         ));
         jScrollPane2.setViewportView(jTable1);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         Titulo.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         Titulo.setText("PROGRAMACIÓN DEL DIRECTO");
@@ -394,140 +394,18 @@ private int idAnfitrion;
         }
 
         try {
-            java.sql.Date fechaSQL =
-                new java.sql.Date(jDateChooser1.getDate().getTime());
-
-            java.sql.Time horaInicioSQL =
-                new java.sql.Time(horaInicial.getTime());
-
-            java.sql.Time horaFinSQL =
-                new java.sql.Time(horaFin.getTime());
-
-            int anfitrion = idAnfitrion;
-
-            String sqlAnfitrion =
-                "SELECT id_usuario FROM usuarios WHERE id_usuario = ?";
-
-            PreparedStatement psAnfitrion =
-                conn.prepareStatement(sqlAnfitrion);
-
-            psAnfitrion.setInt(1, anfitrion);
-
-            ResultSet rsAnfitrion = psAnfitrion.executeQuery();
-
-            if (!rsAnfitrion.next()) {
-                JOptionPane.showMessageDialog(
-                    this, "El anfitrión no existe.");
-                return;
+            java.util.ArrayList<modelo.LineaCompra> lineas=new java.util.ArrayList<>();
+            for (int fila=0;fila<model.getRowCount();fila++) {
+                int producto=Integer.parseInt(model.getValueAt(fila,0).toString());
+                int cantidad=Integer.parseInt(model.getValueAt(fila,2).toString());
+                double precio=Double.parseDouble(model.getValueAt(fila,3).toString().replace("Bs ","").replace(',','.'));
+                lineas.add(new modelo.LineaCompra(producto,0,model.getValueAt(fila,1).toString(),cantidad,precio));
             }
-
-            rsAnfitrion.close();
-            psAnfitrion.close();
-
-            // 2. Verificar que el anfitrión no tenga otro Live en ese horario.
-            String sqlConflicto =
-                "SELECT id_live FROM lives "
-                + "WHERE fecha = ? "
-                + "AND id_anfitrion = ? "
-                + "AND estado IN ('PROGRAMADO', 'EN_CURSO') "
-                + "AND hora_inicio < ? "
-                + "AND hora_fin > ?";
-
-            PreparedStatement psConflicto =
-                conn.prepareStatement(sqlConflicto);
-
-            psConflicto.setDate(1, fechaSQL);
-            psConflicto.setInt(2, anfitrion);
-            psConflicto.setTime(3, horaFinSQL);
-            psConflicto.setTime(4, horaInicioSQL);
-
-            ResultSet rsConflicto = psConflicto.executeQuery();
-
-            if (rsConflicto.next()) {
-                JOptionPane.showMessageDialog(
-                    this,
-                    "El anfitrión ya tiene un directo programado en ese horario.");
-                return;
-            }
-
-            rsConflicto.close();
-            psConflicto.close();
-
-            // 3. Registrar el Live.
-            String sql = "INSERT INTO lives "
-                + "(fecha, hora_inicio, hora_fin, id_anfitrion, estado) "
-                + "VALUES (?, ?, ?, ?, ?)";
-
-            PreparedStatement ps = conn.prepareStatement(
-                sql, Statement.RETURN_GENERATED_KEYS);
-
-            ps.setDate(1, fechaSQL);
-            ps.setTime(2, horaInicioSQL);
-            ps.setTime(3, horaFinSQL);
-            ps.setInt(4, anfitrion);
-            ps.setString(5, "PROGRAMADO");
-
-            ps.executeUpdate();
-
-            ResultSet rs = ps.getGeneratedKeys();
-
-            int idLive = 0;
-
-            if (rs.next()) {
-                idLive = rs.getInt(1);
-            } else {
-                JOptionPane.showMessageDialog(
-                    this, "No se pudo obtener el ID del directo.");
-                return;
-            }
-
-            rs.close();
-            ps.close();
-
-            // 4. Registrar los productos del Live.
-            String sqlProducto = "INSERT INTO live_productos "
-                + "(id_live, id_producto, precio_live, cantidad) "
-                + "VALUES (?, ?, ?, ?)";
-
-            PreparedStatement psProducto =
-                conn.prepareStatement(sqlProducto);
-
-            for (int fila = 0; fila < model.getRowCount(); fila++) {
-
-                int idProducto = Integer.parseInt(
-                    model.getValueAt(fila, 0).toString());
-
-                int cantidad = Integer.parseInt(
-                    model.getValueAt(fila, 2).toString());
-
-                String precioTexto =
-                    model.getValueAt(fila, 3).toString();
-
-                precioTexto = precioTexto.replace("Bs ", "");
-                precioTexto = precioTexto.replace(",", ".");
-
-                double precio = Double.parseDouble(precioTexto);
-
-                psProducto.setInt(1, idLive);
-                psProducto.setInt(2, idProducto);
-                psProducto.setDouble(3, precio);
-                psProducto.setInt(4, cantidad);
-
-                psProducto.executeUpdate();
-            }
-
-            psProducto.close();
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Directo programado correctamente.\n"
-                + "ID del directo: " + idLive);
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Error al programar el directo: " + e.getMessage());
-        }
+            int live=integracion.ProgramacionLive.guardar(new java.sql.Date(jDateChooser1.getDate().getTime()),
+                    new java.sql.Time(horaInicial.getTime()),new java.sql.Time(horaFin.getTime()),idAnfitrion,lineas);
+            JOptionPane.showMessageDialog(this,"Directo programado correctamente. ID: "+live);
+            model.setRowCount(0);
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
         // TODO add your handling code here:
     }//GEN-LAST:event_programarActionPerformed
 
@@ -687,48 +565,8 @@ private int idAnfitrion;
             }
 
            
-            String descuento = "Sin descuento";
+            String descuento = "Se calcula al comprar";
 
-            String sqlPromocion =
-                "SELECT pr.nombre, pr.tipo, pr.valor "
-                + "FROM promociones pr "
-                + "INNER JOIN promocion_categorias pc "
-                + "ON pr.id_promocion = pc.id_promocion "
-                + "WHERE pc.id_categoria = ? "
-                + "AND pr.activo = 1 "
-                + "AND pr.modo_aplicacion = 'AUTOMATICA' "
-                + "AND pr.alcance = 'CATEGORIA' "
-                + "AND pr.tipo IN ('PORCENTAJE', 'DESCUENTO_FIJO') "
-                + "AND NOW() BETWEEN pr.fecha_inicio AND pr.fecha_fin "
-                + "ORDER BY pr.prioridad DESC "
-                + "LIMIT 1";
-
-            PreparedStatement psPromocion =
-                conn.prepareStatement(sqlPromocion);
-
-            psPromocion.setInt(1, idCategoria);
-
-            ResultSet rsPromocion = psPromocion.executeQuery();
-
-            if (rsPromocion.next()) {
-
-                String tipoPromocion = rsPromocion.getString("tipo");
-                double valorDescuento = rsPromocion.getDouble("valor");
-                String nombrePromocion = rsPromocion.getString("nombre");
-
-                if (tipoPromocion.equals("PORCENTAJE")) {
-                    descuento = valorDescuento + "% - " + nombrePromocion;
-
-                } else if (tipoPromocion.equals("DESCUENTO_FIJO")) {
-                    descuento = String.format(
-                        "Bs %.2f - %s",
-                        valorDescuento,
-                        nombrePromocion
-                    );
-                }
-            }
-
-            
             String sqlStock =
                 "SELECT COALESCE(SUM("
                 + "CASE "

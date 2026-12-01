@@ -33,13 +33,16 @@ public class CuponDAO {
             sentencia.setTimestamp(8, Timestamp.valueOf(cupon.getFechaFin()));
             sentencia.setBoolean(9, cupon.isActivo());
 
+            integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             int filas = sentencia.executeUpdate();
 
             if (filas > 0) {
                 ResultSet resultado = sentencia.getGeneratedKeys();
 
                 if (resultado.next()) {
-                    return resultado.getInt(1);
+                    int id=resultado.getInt(1);
+                    integracion.DatosSistema.auditar(conexion,"CREAR","cupones",id,cupon.getCodigo());
+                    return id;
                 }
             }
         } catch (Exception e) {
@@ -67,8 +70,8 @@ public class CuponDAO {
                 cupon.setLimitePorCliente(resultado.getInt("limite_por_cliente"));
                 cupon.setUsosActuales(resultado.getInt("usos_actuales"));
                 cupon.setMontoMinimo(resultado.getDouble("monto_minimo"));
-                cupon.setFechaInicio(resultado.getTimestamp("fecha_inicio").toString());
-                cupon.setFechaFin(resultado.getTimestamp("fecha_fin").toString());
+                cupon.setFechaInicio((resultado.getTimestamp("fecha_inicio") == null ? "" : resultado.getTimestamp("fecha_inicio").toString()));
+                cupon.setFechaFin((resultado.getTimestamp("fecha_fin") == null ? "" : resultado.getTimestamp("fecha_fin").toString()));
                 cupon.setActivo(resultado.getBoolean("activo"));
 
                 lista.add(cupon);
@@ -114,7 +117,10 @@ public class CuponDAO {
             sentencia.setBoolean(8, cupon.isActivo());
             sentencia.setInt(9, cupon.getIdCupon());
 
-            return sentencia.executeUpdate() > 0;
+            integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
+            boolean guardado=sentencia.executeUpdate()>0;
+            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","cupones",0,sql);
+            return guardado;
         } catch (Exception e) {
             System.out.println("Error al modificar cupón: " + e.getMessage());
             return false;
@@ -128,7 +134,10 @@ public class CuponDAO {
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
             sentencia.setInt(1, idCupon);
-            return sentencia.executeUpdate() > 0;
+            integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
+            boolean guardado=sentencia.executeUpdate()>0;
+            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","cupones",0,sql);
+            return guardado;
         } catch (Exception e) {
             System.out.println("Error al desactivar cupón: " + e.getMessage());
             return false;
@@ -159,8 +168,8 @@ public class CuponDAO {
         cupon.setLimitePorCliente(resultado.getInt("limite_por_cliente"));
         cupon.setUsosActuales(resultado.getInt("usos_actuales"));
         cupon.setMontoMinimo(resultado.getDouble("monto_minimo"));
-        cupon.setFechaInicio(resultado.getTimestamp("fecha_inicio").toString());
-        cupon.setFechaFin(resultado.getTimestamp("fecha_fin").toString());
+        cupon.setFechaInicio((resultado.getTimestamp("fecha_inicio") == null ? "" : resultado.getTimestamp("fecha_inicio").toString()));
+        cupon.setFechaFin((resultado.getTimestamp("fecha_fin") == null ? "" : resultado.getTimestamp("fecha_fin").toString()));
         cupon.setActivo(resultado.getBoolean("activo"));
         return cupon;
     }

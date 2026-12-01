@@ -182,7 +182,6 @@ public class MenuAlmacen extends javax.swing.JFrame {
         CAJA ventana = new CAJA();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();     
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -190,7 +189,6 @@ public class MenuAlmacen extends javax.swing.JFrame {
         CATEGORIA ventana = new CATEGORIA();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
@@ -198,7 +196,6 @@ public class MenuAlmacen extends javax.swing.JFrame {
         MOVIMIENTOSSTOCK ventana = new MOVIMIENTOSSTOCK();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
@@ -207,6 +204,7 @@ public class MenuAlmacen extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField1ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
+        integracion.Sesion.limpiar();
         LoginUsuario login = new LoginUsuario();
         login.setLocationRelativeTo(null);
         login.setVisible(true);
@@ -218,7 +216,6 @@ public class MenuAlmacen extends javax.swing.JFrame {
         DETALLECAJA ventana = new DETALLECAJA();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton6ActionPerformed
 
@@ -226,7 +223,6 @@ public class MenuAlmacen extends javax.swing.JFrame {
         PRODUCTOS1 ventana = new PRODUCTOS1();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton5ActionPerformed
 
@@ -234,7 +230,6 @@ public class MenuAlmacen extends javax.swing.JFrame {
         PROVEEDORES ventana = new PROVEEDORES();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 

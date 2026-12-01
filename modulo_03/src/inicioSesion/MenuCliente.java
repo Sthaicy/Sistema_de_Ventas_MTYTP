@@ -142,7 +142,6 @@ public class MenuCliente extends javax.swing.JFrame {
         DirectosUsuario ventana = new DirectosUsuario(id);
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
@@ -150,19 +149,19 @@ public class MenuCliente extends javax.swing.JFrame {
         CatalogoGUI ventana = new CatalogoGUI(id);
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        integracion.Sesion.limpiar();
         LoginUsuario ventana = new LoginUsuario();
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-        this.dispose();
             // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+        integracion.Sesion.limpiar();
         LoginUsuario login = new LoginUsuario();
         login.setLocationRelativeTo(null);
         login.setVisible(true);

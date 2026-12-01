@@ -37,7 +37,16 @@ public class LoginUsuario extends javax.swing.JFrame {
      */
     public LoginUsuario() {
         initComponents();
-        conn=Mysql.getConnection();
+        for (java.awt.Window ventana:java.awt.Window.getWindows()) {
+            if (ventana!=this) ventana.dispose();
+        }
+        integracion.Sesion.limpiar();
+        integracion.Actualizacion.iniciar();
+        try { conn=Mysql.getConnection(); }
+        catch (Exception e) {
+            JOptionPane.showMessageDialog(this,"No se pudo conectar. Revise config.properties y que MariaDB esté iniciado.\n"+e.getMessage());
+            jButton1.setEnabled(false);
+        }
         jPasswordField1.setText("");
        
         
@@ -95,6 +104,8 @@ public class LoginUsuario extends javax.swing.JFrame {
                             "Bienvenido, " + nombre
                             + "\nRol: " + roles.get(0));
 
+                    integracion.Sesion.iniciar(idUsuario,roles.get(0));
+                    integracion.DatosSistema.auditar(conn,"INICIO_SESION","usuarios",idUsuario,"Acceso al sistema");
                     abrirMenuPorRol(roles, idUsuario);
 
                     rs.close();
@@ -452,6 +463,7 @@ public class LoginUsuario extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
+        integracion.Sesion.limpiar();
         MenuCliente ventana = new MenuCliente(-1);
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);

@@ -119,7 +119,10 @@ public class Reservar extends javax.swing.JFrame {
         dispose();
         return;
     }
-        int valorInicial = Math.min(15, minutosRestantes);
+        int defecto=15;
+        try { defecto=(int)integracion.DatosSistema.parametro(conn,"TIEMPO_APARTADO",15); }
+        catch (Exception e) { System.out.println(e.getMessage()); }
+        int valorInicial = Math.max(1, Math.min(defecto, minutosRestantes));
 
         SpinnerNumberModel modelo =
             new SpinnerNumberModel(
@@ -147,7 +150,7 @@ public class Reservar extends javax.swing.JFrame {
         jTextField4 = new javax.swing.JTextField();
         jButton3 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("RESERVAR");
 
@@ -263,55 +266,12 @@ public class Reservar extends javax.swing.JFrame {
     }//GEN-LAST:event_jSpinner1StateChanged
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       int cantidadReservar = (int) jSpinner1.getValue();
-       int minutosReserva = (int) jSpinner2.getValue();
-
-       GestionLive gestion = new GestionLive();
-       int stockActual = gestion.verificarStock(idLive, idProducto);
-
-       if (cantidadReservar > stockActual) {
-           JOptionPane.showMessageDialog(this,
-               "No hay suficiente stock disponible.");
-           jSpinner1.setValue(1);
-           jTextField4.setText("");
-           return;
-       }
-
-       try {
-           String sql = "INSERT INTO apartados "
-               + "(id_live, id_producto, id_cliente, cantidad, "
-               + "fecha_apartado, fecha_expiracion, estado) "
-               + "VALUES (?, ?, ?, ?, NOW(), "
-               + "DATE_ADD(NOW(), INTERVAL ? MINUTE), 'ACTIVO')";
-
-           PreparedStatement ps = conn.prepareStatement(sql);
-
-           ps.setInt(1, idLive);
-           ps.setInt(2, idProducto);
-           ps.setInt(3, idUsuario);
-           ps.setInt(4, cantidadReservar);
-           ps.setInt(5, minutosReserva);
-
-           ps.executeUpdate();
-           ps.close();
-
-           JOptionPane.showMessageDialog(this,
-               "Reserva realizada correctamente.");
-
-           if (ventanaUsuario != null) {
-               ventanaUsuario.cargarProductos();
-           }
-
-           this.dispose();
-
-       } catch (Exception e) {
-           System.out.println("Error al realizar la reserva: "
-               + e.getMessage());
-
-           JOptionPane.showMessageDialog(this,
-               "No se pudo realizar la reserva.");
-       }
-        // TODO add your handling code here:
+        try {
+            integracion.ServicioCompra.reservar(idLive,idProducto,(int)jSpinner1.getValue(),(int)jSpinner2.getValue());
+            JOptionPane.showMessageDialog(this,"Reserva realizada correctamente.");
+            if (ventanaUsuario!=null) ventanaUsuario.cargarProductos();
+            dispose();
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

@@ -26,6 +26,7 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
      */
     public PRODUCTOS1() {
         initComponents();
+        integracion.Catalogos.cargar(jComboBox1,"SELECT id_categoria,nombre FROM categorias WHERE activo=1 ORDER BY nombre");
     }
 
     /**
@@ -36,6 +37,9 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -67,7 +71,7 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("REGISTRO DE PRODUCTOS ");
 
@@ -123,7 +127,7 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
             }
         });
 
-        jButton5.setText("ELIMINAR");
+        jButton5.setText("DESACTIVAR");
         jButton5.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButton5ActionPerformed(evt);
@@ -164,7 +168,7 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(23, 23, 23)
@@ -237,8 +241,8 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 351, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(21, 21, 21)
@@ -303,7 +307,7 @@ public class PRODUCTOS1 extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 224, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(78, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -350,8 +354,7 @@ if (codigo.isEmpty() || nombre.isEmpty() || material.isEmpty()
                  PreparedStatement ps = cn.prepareStatement(
                          sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
 
-                int idCategoria = Integer.parseInt(
-                        categoria.replace("Categoria ", "").trim());
+                int idCategoria = integracion.Catalogos.id(jComboBox1);
 
                 ps.setString(1, codigo);
                 ps.setString(2, nombre);
@@ -364,7 +367,9 @@ if (codigo.isEmpty() || nombre.isEmpty() || material.isEmpty()
                 ps.setString(9, ruta);
                 ps.setBytes(10, imagen);
 
+                integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
                 ps.executeUpdate();
+                integracion.DatosSistema.auditar(cn,"CREAR","productos",0,codigo);
 
                 try (ResultSet rs = ps.getGeneratedKeys()) {
 
@@ -451,8 +456,7 @@ if (codigo.isEmpty()) {
                 jTextField1.setText(rs.getString("codigo"));
                 jTextField2.setText(rs.getString("nombre"));
 
-                jComboBox1.setSelectedItem(
-                        "Categoria " + rs.getInt("id_categoria"));
+                integracion.Catalogos.seleccionar(jComboBox1,rs.getInt("id_categoria"));
 
                 jTextField3.setText(rs.getString("material"));
                 jTextField4.setText(rs.getString("peso"));
@@ -541,8 +545,7 @@ if (codigo.isEmpty()) {
                 try (Connection cn = CONEXION.conectar();
                      PreparedStatement ps = cn.prepareStatement(sql)) {
 
-                    int idCategoria = Integer.parseInt(
-                            categoria.replace("Categoria ", "").trim());
+                    int idCategoria = integracion.Catalogos.id(jComboBox1);
 
                     ps.setString(1, nombre);
                     ps.setInt(2, idCategoria);
@@ -555,7 +558,9 @@ if (codigo.isEmpty()) {
                     ps.setBytes(9, imagen);
                     ps.setString(10, codigo);
 
+                    integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
                     int resultado = ps.executeUpdate();
+                    integracion.DatosSistema.auditar(cn,"MODIFICAR","productos",0,codigo);
 
                     if (resultado > 0) {
 
@@ -596,127 +601,25 @@ if (codigo.isEmpty()) {
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
-        String codigo = jTextField1.getText().trim();
-
-if (codigo.isEmpty()) {
-
-    JOptionPane.showMessageDialog(this,
-            "Ingrese el código del producto que desea eliminar");
-
-} else {
-
-    int confirmar = JOptionPane.showConfirmDialog(this,
-            "¿Está seguro de eliminar el producto con código " + codigo + "?",
-            "Confirmar eliminación",
-            JOptionPane.YES_NO_OPTION);
-
-    if (confirmar == JOptionPane.YES_OPTION) {
-
-        String sqlId = "SELECT id_producto FROM productos WHERE codigo = ?";
-        String sqlFoto = "DELETE FROM producto_fotos WHERE id_producto = ?";
-        String sqlProducto = "DELETE FROM productos WHERE codigo = ?";
-
-        Connection cn = null;
-
+        String codigo=jTextField1.getText().trim();
+        if (codigo.isEmpty()) { JOptionPane.showMessageDialog(this,"Escriba el código del producto."); return; }
+        if (JOptionPane.showConfirmDialog(this,"¿Desactivar el producto? Se conserva su historial.","Producto",JOptionPane.YES_NO_OPTION)!=JOptionPane.YES_OPTION) return;
         try {
-            cn = CONEXION.conectar();
-            cn.setAutoCommit(false);
-
-            PreparedStatement psId = cn.prepareStatement(sqlId);
-            psId.setString(1, codigo);
-
-            ResultSet rs = psId.executeQuery();
-
-            if (rs.next()) {
-
-                int idProducto = rs.getInt("id_producto");
-
-                PreparedStatement psFoto = cn.prepareStatement(sqlFoto);
-                psFoto.setInt(1, idProducto);
-                psFoto.executeUpdate();
-                psFoto.close();
-
-                PreparedStatement ps = cn.prepareStatement(sqlProducto);
-                ps.setString(1, codigo);
-
-                int resultado = ps.executeUpdate();
-
-                if (resultado > 0) {
-
-                    cn.commit();
-
-                    DefaultTableModel modelo =
-                            (DefaultTableModel) jTable1.getModel();
-
-                    for (int i = 0; i < modelo.getRowCount(); i++) {
-
-                        if (codigo.equals(
-                                String.valueOf(modelo.getValueAt(i, 1)))) {
-
-                            modelo.removeRow(i);
-                            break;
-                        }
+            integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
+            try (Connection cn=CONEXION.conectar()) {
+                cn.setAutoCommit(false);
+                try {
+                    int producto;
+                    try (PreparedStatement ps=cn.prepareStatement("SELECT id_producto FROM productos WHERE codigo=? FOR UPDATE")) {
+                        ps.setString(1,codigo); try (ResultSet rs=ps.executeQuery()) { if (!rs.next()) throw new Exception("No existe el producto."); producto=rs.getInt(1); }
                     }
-
-                    JOptionPane.showMessageDialog(this,
-                            "Producto y fotografías eliminados correctamente");
-
-                    jTextField1.setText("");
-                    jTextField2.setText("");
-                    jComboBox1.setSelectedIndex(0);
-                    jTextField3.setText("");
-                    jTextField4.setText("");
-                    jTextField5.setText("");
-                    jTextField6.setText("");
-                    jTextField7.setText("");
-                    jTextField8.setText("");
-
-                    jLabel11.setIcon(null);
-                    jLabel11.setText("");
-
-                } else {
-
-                    cn.rollback();
-
-                    JOptionPane.showMessageDialog(this,
-                            "No se pudo eliminar el producto");
-                }
-
-                ps.close();
-
-            } else {
-
-                cn.rollback();
-
-                JOptionPane.showMessageDialog(this,
-                        "No se encontró ningún producto con ese código");
+                    if (integracion.Stock.fisico(cn,producto)>0) throw new Exception("El producto aún tiene stock. Registre su salida o merma antes de desactivarlo.");
+                    try (PreparedStatement ps=cn.prepareStatement("UPDATE productos SET activo=0 WHERE id_producto=?")) { ps.setInt(1,producto); ps.executeUpdate(); }
+                    integracion.DatosSistema.auditar(cn,"DESACTIVAR","productos",producto,codigo); cn.commit();
+                } catch (Exception e) { cn.rollback(); throw e; }
             }
-
-            rs.close();
-            psId.close();
-
-            cn.setAutoCommit(true);
-            cn.close();
-
-        } catch (SQLException e) {
-
-            try {
-                if (cn != null) {
-                    cn.rollback();
-                    cn.close();
-                }
-            } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(this,
-                        ex.getMessage());
-            }
-
-            JOptionPane.showMessageDialog(this,
-                    "No se pudo eliminar el producto. Puede tener otros registros relacionados.\n"
-                    + e.getMessage());
-        }
-    }
-}
+            JOptionPane.showMessageDialog(this,"Producto desactivado. Su historial se conserva.");
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_jButton5ActionPerformed
 
     private void jTextField4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField4ActionPerformed
@@ -781,6 +684,10 @@ if (resultado == JFileChooser.APPROVE_OPTION) {
         });
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -811,5 +718,6 @@ if (resultado == JFileChooser.APPROVE_OPTION) {
     private javax.swing.JTextField jTextField6;
     private javax.swing.JTextField jTextField7;
     private javax.swing.JTextField jTextField8;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

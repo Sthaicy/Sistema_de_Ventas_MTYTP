@@ -32,6 +32,9 @@ Statement sent;
         cargarProductos();
         cargarUsuarios();
         cargarCajas();
+        int seleccionado=idsUsuarios.indexOf(integracion.Sesion.idUsuario);
+        if (seleccionado>=0) jComboBox3.setSelectedIndex(seleccionado);
+        jComboBox3.setEnabled(false);
     }
 
     
@@ -136,6 +139,9 @@ Statement sent;
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        btnVolver = new javax.swing.JButton();
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -153,7 +159,7 @@ Statement sent;
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
         jLabel1.setText("REGISTRO MOVIMIENTOS DE STOCK ");
 
@@ -197,7 +203,7 @@ Statement sent;
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
+        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
@@ -226,8 +232,8 @@ Statement sent;
                         .addGap(109, 109, 109)
                         .addComponent(jButton2)))
                 .addContainerGap(77, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
+        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
+        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(26, 26, 26)
@@ -261,106 +267,38 @@ Statement sent;
                     .addComponent(jButton1)
                     .addComponent(jButton2))
                 .addContainerGap(76, Short.MAX_VALUE))
-        );
+        ).addGap(8).addComponent(btnVolver).addGap(12));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        // TODO add your handling code here:
-         if (jComboBox1.getSelectedIndex() <= 0) {
-        JOptionPane.showMessageDialog(this,
-                "Seleccione un producto");
-
-    } else if (jComboBox2.getSelectedIndex() == -1) {
-        JOptionPane.showMessageDialog(this,
-                "Seleccione el tipo de movimiento");
-
-    } else if (jTextField1.getText().trim().isEmpty()) {
-        JOptionPane.showMessageDialog(this,
-                "Ingrese la cantidad");
-
-    } else if (jComboBox3.getSelectedIndex() <= 0) {
-        JOptionPane.showMessageDialog(this,
-                "Seleccione un usuario");
-
-    } else {
-
-        String tipoMovimiento = jComboBox2.getSelectedItem().toString();
-        String cantidad = jTextField1.getText().trim();
-        String motivo = jTextField2.getText().trim();
-
-        if (tipoMovimiento.equals("MERMA") && motivo.isEmpty()) {
-            JOptionPane.showMessageDialog(this,
-                    "Ingrese el motivo de la merma");
-            return;
-        }
-
-        String sql = "INSERT INTO movimientos_stock "
-                + "(id_producto, tipo_movimiento, cantidad, motivo, id_usuario, id_caja) "
-                + "VALUES (?, ?, ?, ?, ?, ?)";
-
         try {
-
-            int idProducto = idsProductos.get(
-                    jComboBox1.getSelectedIndex());
-
-            int cantidadMovimiento = Integer.parseInt(cantidad);
-
-            int idUsuario = idsUsuarios.get(
-                    jComboBox3.getSelectedIndex());
-
-            int indiceCaja = jComboBox4.getSelectedIndex();
-
-            if (cantidadMovimiento <= 0) {
-
-                JOptionPane.showMessageDialog(this,
-                        "La cantidad debe ser mayor que cero");
-
-            } else {
-
-                try (Connection cn = CONEXION.conectar();
-                     PreparedStatement ps = cn.prepareStatement(sql)) {
-
-                    ps.setInt(1, idProducto);
-                    ps.setString(2, tipoMovimiento);
-                    ps.setInt(3, cantidadMovimiento);
-                    ps.setString(4, motivo);
-                    ps.setInt(5, idUsuario);
-
-                    if (indiceCaja <= 0) {
-                        ps.setNull(6, Types.INTEGER);
-                    } else {
-                        int idCaja = idsCajas.get(indiceCaja);
-                        ps.setInt(6, idCaja);
+            integracion.Sesion.exigir("ALMACEN","ADMINISTRADOR");
+            if (jComboBox1.getSelectedIndex()<=0) throw new Exception("Seleccione un producto.");
+            int producto=idsProductos.get(jComboBox1.getSelectedIndex());
+            int cantidad=Integer.parseInt(jTextField1.getText().trim());
+            String tipo=jComboBox2.getSelectedItem().toString().trim().toUpperCase();
+            String motivo=jTextField2.getText().trim();
+            if (cantidad<=0 || (!tipo.equals("ENTRADA") && !tipo.equals("SALIDA") && !tipo.equals("MERMA"))) throw new Exception("Revise tipo y cantidad.");
+            if (tipo.equals("MERMA") && motivo.isEmpty()) throw new Exception("Escriba el motivo de la merma.");
+            try (Connection cn=CONEXION.conectar()) {
+                cn.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED); cn.setAutoCommit(false);
+                try {
+                    integracion.Stock.bloquear(cn,producto);
+                    if (!tipo.equals("ENTRADA") && integracion.Stock.disponible(cn,producto)<cantidad) throw new Exception("Stock libre insuficiente; hay unidades comprometidas en lives.");
+                    String sql="INSERT INTO movimientos_stock(id_producto,tipo_movimiento,cantidad,motivo,id_usuario,id_caja) VALUES (?,?,?,?,?,?)";
+                    try (PreparedStatement ps=cn.prepareStatement(sql)) {
+                        ps.setInt(1,producto); ps.setString(2,tipo); ps.setInt(3,cantidad); ps.setString(4,motivo); ps.setInt(5,integracion.Sesion.idUsuario);
+                        int caja=jComboBox4.getSelectedIndex(); if (caja<=0) ps.setNull(6,Types.INTEGER); else ps.setInt(6,idsCajas.get(caja));
+                        ps.executeUpdate();
                     }
-
-                    ps.executeUpdate();
-
-                    JOptionPane.showMessageDialog(this,
-                            "Movimiento de stock registrado correctamente");
-
-                    jTextField1.setText("");
-                    jTextField2.setText("");
-
-                    jComboBox1.setSelectedIndex(0);
-                    jComboBox2.setSelectedIndex(0);
-                    jComboBox3.setSelectedIndex(0);
-                    jComboBox4.setSelectedIndex(0);
-                }
+                    integracion.DatosSistema.auditar(cn,tipo,"movimientos_stock",producto,motivo); cn.commit();
+                } catch (Exception e) { cn.rollback(); throw e; }
             }
-
-        } catch (SQLException e) {
-
-            JOptionPane.showMessageDialog(this,
-                    "Error al registrar el movimiento: " + e.getMessage());
-
-        } catch (NumberFormatException e) {
-
-            JOptionPane.showMessageDialog(this,
-                    "La cantidad debe ser un número entero válido");
-        }
-    }
+            JOptionPane.showMessageDialog(this,"Movimiento registrado.");
+            jTextField1.setText(""); jTextField2.setText("");
+        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
@@ -416,6 +354,10 @@ JOptionPane.showMessageDialog(this,
         });
     }
 
+    private void btnVolverActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverActionPerformed
+        dispose();
+    }//GEN-LAST:event_btnVolverActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -432,5 +374,6 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JLabel jLabel7;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
+    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }
