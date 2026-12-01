@@ -9,6 +9,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import Admin.AdminUsuarios;
 /**
  *
  * @author NEW
@@ -144,7 +145,10 @@ public class MenuAdmin extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        
+        AdminUsuarios admin = new AdminUsuarios(id);
+        admin.setLocationRelativeTo(null);
+        admin.setVisible(true);
+        this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 

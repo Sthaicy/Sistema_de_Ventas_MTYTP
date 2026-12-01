@@ -35,7 +35,7 @@ public class DirectosAnf extends javax.swing.JFrame {
         conn=Mysql.getConnection();
         this.idAnfitrion = idAnfitrion;
         cargarNombreAnfitrion();
-        
+        jTextField1.setText(String.valueOf(idAnfitrion));
         GestionLive gestion = new GestionLive();
         gestion.actualizarEstados();
         Llenar();

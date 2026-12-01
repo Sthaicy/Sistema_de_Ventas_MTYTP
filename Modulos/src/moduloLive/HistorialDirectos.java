@@ -31,9 +31,11 @@ public class HistorialDirectos extends javax.swing.JFrame {
      * Creates new form HistorialDIrectos
      */
     public HistorialDirectos(int idAnfitrion) {
-        idAnfitrion = idAnfitrion;
+        this.idAnfitrion = idAnfitrion;
         initComponents();
-        conn=Mysql.getConnection();
+        conn = Mysql.getConnection();
+        jTextField2.setText(String.valueOf(this.idAnfitrion));
+
         cargarAnfitrion();
         cargarFinalizados();
         bloquearTabla();
