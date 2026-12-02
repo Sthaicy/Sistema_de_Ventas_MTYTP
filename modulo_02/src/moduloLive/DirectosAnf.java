@@ -40,7 +40,10 @@ public class DirectosAnf extends javax.swing.JFrame {
         gestion.actualizarEstados();
         Llenar();
     
-        
+        jTextField1.setEditable(false);
+        jTextField2.setEditable(false);
+        jTable1.setDefaultEditor(Object.class, null);
+
     }
     
     void Llenar() {

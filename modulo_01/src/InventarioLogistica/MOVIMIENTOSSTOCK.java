@@ -139,9 +139,6 @@ Statement sent;
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-        btnVolver = new javax.swing.JButton();
-        btnVolver.setText("Volver al menú");
-        btnVolver.addActionListener(this::btnVolverActionPerformed);
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -158,6 +155,7 @@ Statement sent;
         jComboBox4 = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
+        btnVolver = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -172,8 +170,6 @@ Statement sent;
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ENTRADA", "SALIDA", "MERMA" }));
 
         jLabel4.setText("Cantidad ");
-
-        jTextField1.setText("jTextField1");
 
         jLabel5.setText("Motivo ");
 
@@ -201,9 +197,16 @@ Statement sent;
             }
         });
 
+        btnVolver.setText("Volver al menú");
+        btnVolver.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVolverActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING).addGroup(
+        layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(19, 19, 19)
@@ -229,11 +232,13 @@ Statement sent;
                                 .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                                 .addComponent(jTextField2))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(109, 109, 109)
-                        .addComponent(jButton2)))
-                .addContainerGap(77, Short.MAX_VALUE))
-        ).addComponent(btnVolver, javax.swing.GroupLayout.Alignment.CENTER));
-        layout.setVerticalGroup(layout.createSequentialGroup().addGroup(
+                        .addGap(65, 65, 65)
+                        .addComponent(jButton2)
+                        .addGap(56, 56, 56)
+                        .addComponent(btnVolver)))
+                .addContainerGap(32, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(26, 26, 26)
@@ -265,9 +270,10 @@ Statement sent;
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
-                    .addComponent(jButton2))
+                    .addComponent(jButton2)
+                    .addComponent(btnVolver))
                 .addContainerGap(76, Short.MAX_VALUE))
-        ).addGap(8).addComponent(btnVolver).addGap(12));
+        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -359,6 +365,7 @@ JOptionPane.showMessageDialog(this,
     }//GEN-LAST:event_btnVolverActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolver;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
@@ -374,6 +381,5 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JLabel jLabel7;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
-    private javax.swing.JButton btnVolver;
     // End of variables declaration//GEN-END:variables
 }

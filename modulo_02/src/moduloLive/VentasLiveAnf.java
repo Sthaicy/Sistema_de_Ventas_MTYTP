@@ -54,6 +54,11 @@ public class VentasLiveAnf extends javax.swing.JFrame {
         cargarProductos();
         cargarVentas();
         jLabel1.setText("DIRECTO #" + idLive);
+        
+        jTextField1.setEditable(false);
+        jTextField2.setEditable(false);
+        jTable1.setDefaultEditor(Object.class, null);
+        jTable2.setDefaultEditor(Object.class, null);
     }
     
     

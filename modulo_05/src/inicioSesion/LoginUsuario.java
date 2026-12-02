@@ -464,7 +464,7 @@ public class LoginUsuario extends javax.swing.JFrame {
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         integracion.Sesion.limpiar();
-        MenuCliente ventana = new MenuCliente(-1);
+        MenuCliente ventana = new MenuCliente(0);
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
         this.dispose();

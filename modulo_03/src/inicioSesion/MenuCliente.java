@@ -154,9 +154,16 @@ public class MenuCliente extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         integracion.Sesion.limpiar();
+        if(id == 0){
         LoginUsuario ventana = new LoginUsuario();
         ventana.setLocationRelativeTo(null);
-        ventana.setVisible(true);
+        ventana.setVisible(true);        
+        }else{
+             JOptionPane.showMessageDialog(this,
+             "La sesión ya está activa.",
+            "Sesión activa",
+            JOptionPane.INFORMATION_MESSAGE);
+        }
             // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
@@ -166,6 +173,7 @@ public class MenuCliente extends javax.swing.JFrame {
         login.setLocationRelativeTo(null);
         login.setVisible(true);
         this.dispose();
+        
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 

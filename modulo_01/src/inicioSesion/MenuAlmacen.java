@@ -9,6 +9,7 @@ import InventarioLogistica.DETALLECAJA;
 import InventarioLogistica.MOVIMIENTOSSTOCK;
 import InventarioLogistica.PRODUCTOS1;
 import InventarioLogistica.PROVEEDORES;
+import inicioSesion.MenuAdmin;
 import dba.Mysql;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -36,14 +37,11 @@ public class MenuAlmacen extends javax.swing.JFrame {
         if (idUsuario == -1) {
             return "No Encontrado";
         }
-
         String nombre = "No Encontrado";
-
         String sql = "SELECT nombre, apellido FROM usuarios WHERE id_usuario = ?";
 
         try (Connection conn = Mysql.getConnection();
              PreparedStatement pst = conn.prepareStatement(sql)) {
-
             pst.setInt(1, idUsuario);
 
             try (ResultSet rs = pst.executeQuery()) {
@@ -52,13 +50,28 @@ public class MenuAlmacen extends javax.swing.JFrame {
                            + rs.getString("apellido");
                 }
             }
-
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
                 "Error al cargar el nombre: " + e.getMessage());
         }
-
         return nombre;
+    }   
+    private boolean esAdmin() {
+        String sql = "SELECT COUNT(*) FROM usuario_roles "
+                   + "WHERE id_usuario = ? AND id_rol = 5";
+        try (Connection conn = Mysql.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1) > 0;
+                }
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this,
+                "Error al verificar el rol: " + e.getMessage());
+        }
+        return false;
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -81,15 +94,15 @@ public class MenuAlmacen extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton1.setText("Ingresar Caja");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton3.setText("Ingresar Categoria");
         jButton3.addActionListener(this::jButton3ActionPerformed);
 
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton2.setText("Movimientos del Stock");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
@@ -100,20 +113,20 @@ public class MenuAlmacen extends javax.swing.JFrame {
         jTextField1.setBorder(javax.swing.BorderFactory.createTitledBorder(null, "Nombre Encargado:", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14))); // NOI18N
         jTextField1.addActionListener(this::jTextField1ActionPerformed);
 
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton4.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton4.setText("Proveedores");
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
-        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton5.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton5.setText("Productos");
         jButton5.addActionListener(this::jButton5ActionPerformed);
 
-        jButton6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton6.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jButton6.setText("Detalles Caja");
         jButton6.addActionListener(this::jButton6ActionPerformed);
 
-        jButton7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton7.setText("Atrás");
+        jButton7.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jButton7.setText("Volver al menú");
         jButton7.addActionListener(this::jButton7ActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -205,10 +218,12 @@ public class MenuAlmacen extends javax.swing.JFrame {
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
         integracion.Sesion.limpiar();
-        LoginUsuario login = new LoginUsuario();
-        login.setLocationRelativeTo(null);
-        login.setVisible(true);
-        this.dispose();
+        if(!esAdmin()){
+            LoginUsuario login = new LoginUsuario();
+            login.setLocationRelativeTo(null);
+            login.setVisible(true);           
+        }
+        this.dispose(); 
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton7ActionPerformed
 

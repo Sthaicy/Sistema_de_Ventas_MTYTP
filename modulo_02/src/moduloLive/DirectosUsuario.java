@@ -41,6 +41,10 @@ public class DirectosUsuario extends javax.swing.JFrame {
          bloquearTabla();
          cargarUsuario();
          
+         jTextField2.setText(String.valueOf(idUsuario));
+         jTextField1.setEditable(false);
+         jTextField2.setEditable(false);
+         jTable1.setDefaultEditor(Object.class, null);
     }
     
     void cargarUsuario() {
