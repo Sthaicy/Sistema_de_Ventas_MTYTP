@@ -15,7 +15,6 @@ import javax.swing.table.DefaultTableModel;
  * @author LENOVO
  */
 public class CarritoGUI extends javax.swing.JFrame {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CarritoGUI.class.getName());
 
     private java.util.ArrayList<Integer> idsPuntos = new java.util.ArrayList<>();
@@ -23,10 +22,8 @@ public class CarritoGUI extends javax.swing.JFrame {
     private CatalogoGUI catalogoPadre;
     private int idClienteActual = -1; 
     private int idCarritoActual = -1;
-    
     private String clienteNombreGlobal = "";
     private String clienteCiGlobal = "";
-            
     /**
      * Creates new form CarritoGUI
      */
@@ -52,7 +49,7 @@ public class CarritoGUI extends javax.swing.JFrame {
                     if (modalidadSeleccionada.equalsIgnoreCase("PUNTO_Y_HORARIO")) {
                     puntoComboBox.setEnabled(true);
                     horarioComboBox.setEnabled(true);
-                    cargarPuntosEntrega(); // Cargamos los puntos al seleccionar esta modalidad
+                    cargarPuntosEntrega();
                     } else {
                         puntoComboBox.setEnabled(false);
                         horarioComboBox.setEnabled(false);
@@ -67,13 +64,12 @@ public class CarritoGUI extends javax.swing.JFrame {
                 }
             }
         });
-        
         String modalidadSeleccionada = modalidadComboBox.getSelectedItem() != null ? modalidadComboBox.getSelectedItem().toString() : "";
 
     if (modalidadSeleccionada.equalsIgnoreCase("PUNTO_Y_HORARIO")) {
         puntoComboBox.setEnabled(true);
         horarioComboBox.setEnabled(true);
-        cargarPuntosEntrega(); // Cargamos los puntos al seleccionar esta modalidad
+        cargarPuntosEntrega();
     } else {
         puntoComboBox.setEnabled(false);
         horarioComboBox.setEnabled(false);
@@ -81,10 +77,8 @@ public class CarritoGUI extends javax.swing.JFrame {
         horarioComboBox.removeAllItems();
     }  
         this.catalogoPadre = catalogoPadre;
-        setLocationRelativeTo(null); // Centrar ventana
-        
+        setLocationRelativeTo(null);
     }
-    
     private void cargarDatosCliente() {
         String sql = "SELECT nombre, ci FROM clientes WHERE id_cliente = ?";
         try (Connection conn = MyConnection.getConnection();
@@ -122,7 +116,7 @@ public class CarritoGUI extends javax.swing.JFrame {
             pst.setInt(1, idClienteActual);
             ResultSet rs = pst.executeQuery();
             while (rs.next()) {
-                idCarritoActual = rs.getInt("id_carrito"); // Guardamos el ID del carrito activo
+                idCarritoActual = rs.getInt("id_carrito");
                 int idDetalle = rs.getInt("id_detalle_carrito");
                 String nombre = rs.getString("nombre");
                 double precio = rs.getDouble("precio_unitario");
@@ -155,7 +149,6 @@ public class CarritoGUI extends javax.swing.JFrame {
             e.printStackTrace();
         }
     }
-    
     private void cargarPuntosEntrega() {
         if (idsPuntos == null) { idsPuntos = new java.util.ArrayList<>(); }
         idsPuntos.clear();
@@ -169,7 +162,6 @@ public class CarritoGUI extends javax.swing.JFrame {
                 modeloPunto.addElement(rs.getString("nombre") + " (" + rs.getString("direccion") + ")");
             }
             puntoComboBox.setModel(modeloPunto);
-        // Si hay puntos cargados, cargamos los horarios del primer punto automáticamente
             if (!idsPuntos.isEmpty()) {
                 cargarHorarios(idsPuntos.get(0));
             }
@@ -507,23 +499,6 @@ public class CarritoGUI extends javax.swing.JFrame {
             dispose();
         } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_confirmarButtonActionPerformed
-    
-    /*private void modalidadComboBoxItemStateChanged(java.awt.event.ItemEvent evt) {                                                 
-        if (evt.getStateChange() == java.awt.event.ItemEvent.SELECTED) {
-            String modalidadSeleccionada = modalidadComboBox.getSelectedItem().toString();      
-        // Si es Recojo o Punto y Horario, se exigen los datos de la persona que retira
-            if (modalidadSeleccionada.equals("RECOJO_EN_TIENDA") || modalidadSeleccionada.equals("PUNTO_Y_HORARIO")) {
-                nombreRetiraTextField.setEnabled(true);
-                ciRetiraTextField.setEnabled(true);
-            } else {
-            // Si es Depósito, se pueden limpiar o desactivar ya que no aplican
-                nombreRetiraTextField.setText("");
-                ciRetiraTextField.setText("");
-                nombreRetiraTextField.setEnabled(false);
-                ciRetiraTextField.setEnabled(false);
-            }
-        }
-    }*/
     private void modalidadComboBoxActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modalidadComboBoxActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_modalidadComboBoxActionPerformed
@@ -536,7 +511,6 @@ public class CarritoGUI extends javax.swing.JFrame {
             cargarHorarios(idPuntoElegido);
         }
     }//GEN-LAST:event_puntoComboBoxActionPerformed
-    
     /**
      * @param args the command line arguments
      */

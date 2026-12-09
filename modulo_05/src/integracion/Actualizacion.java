@@ -21,7 +21,6 @@ public class Actualizacion {
         },0,30000);
     }
     public static void actualizar() throws SQLException {
-        // Las consultas de disponibilidad también ignoran los plazos vencidos.
         try (Connection cn=ConexionSistema.conectar(); Statement st=cn.createStatement()) {
             st.executeUpdate("UPDATE apartados SET estado='VENCIDO' WHERE estado='ACTIVO' AND fecha_expiracion<=NOW()");
             st.executeUpdate("UPDATE lives SET estado='EN_CURSO' WHERE estado='PROGRAMADO' AND TIMESTAMP(fecha,hora_inicio)<=NOW() AND TIMESTAMP(fecha,hora_fin)>NOW()");

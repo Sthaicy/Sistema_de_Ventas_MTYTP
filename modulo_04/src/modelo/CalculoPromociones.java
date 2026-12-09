@@ -46,7 +46,6 @@ public class CalculoPromociones {
                 }
             }
         }
-        // Primero el cupón solicitado; sin cupón se elige la automática de mayor prioridad.
         String sql = "SELECT id_promocion FROM promociones WHERE activo=1 AND NOW() BETWEEN fecha_inicio AND fecha_fin "
         + "AND (id_live IS NULL OR id_live=?) AND COALESCE(monto_minimo,0)<=? "
         + "AND ((?=0 AND modo_aplicacion='AUTOMATICA') OR id_promocion=?) ORDER BY prioridad DESC,id_promocion";
@@ -94,7 +93,6 @@ public class CalculoPromociones {
         }
     }
     private void ordenarReglas(Connection cn, ArrayList<Integer> ids) throws SQLException {
-        // PRIORIDAD indica que id_promocion debe ir antes que id_promocion_relacionada.
         try (PreparedStatement ps=cn.prepareStatement("SELECT id_promocion,id_promocion_relacionada FROM reglas_promocion WHERE tipo_regla='PRIORIDAD' ORDER BY id_regla"); ResultSet rs=ps.executeQuery()) {
             while (rs.next()) {
                 int primero=ids.indexOf(rs.getInt(1)), segundo=ids.indexOf(rs.getInt(2));
@@ -104,7 +102,6 @@ public class CalculoPromociones {
                 }
             }
         }
-        // EXCLUSION queda respetada porque nunca se acumulan promociones en una compra.
     }
     private double[] descuentoPromocion(Connection cn, int id, ArrayList<LineaCompra> lineas) throws SQLException {
         double[] descuentos = new double[lineas.size()];
@@ -117,7 +114,6 @@ public class CalculoPromociones {
                 double valor = rs.getDouble("valor");
                 if (tipo.equals("COMBO")) return descuentoCombo(cn, id, lineas, rs.getDouble("precio_combo"));
 
-                // Cargar una sola vez los productos o categorías de la promoción.
                 ArrayList<Integer> elementos = new ArrayList<>();
                 if (!alcance.equals("COMPRA")) {
                     String sql = alcance.equals("PRODUCTO")
@@ -178,7 +174,6 @@ public class CalculoPromociones {
         }
         return repartir(bases, combo(base, precioCombo, grupos));
     }
-    // La misma distribución sirve para porcentajes, descuentos fijos y combos.
     private double[] repartir(double[] bases, double total) {
         double[] descuentos = new double[bases.length];
         double base = 0;

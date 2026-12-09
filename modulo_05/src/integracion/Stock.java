@@ -3,7 +3,6 @@ package integracion;
 import java.sql.*;
 
 public class Stock {
-    // Todos los canales bloquean primero el producto antes de cambiar existencias.
     public static void bloquear(Connection cn, int producto) throws SQLException {
         try (PreparedStatement ps = cn.prepareStatement("SELECT id_producto FROM productos WHERE id_producto = ? AND activo = 1 FOR UPDATE")) {
             ps.setInt(1, producto);

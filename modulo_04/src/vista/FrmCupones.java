@@ -16,9 +16,7 @@ import modelo.Cupon;
  * @author Sthaicy08
  */
 public class FrmCupones extends javax.swing.JFrame {
-    
     private CuponDAO cuponDAO = new CuponDAO();
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCupones.class.getName());
 
     /**
@@ -29,7 +27,6 @@ public class FrmCupones extends javax.swing.JFrame {
         configurarFormulario();
         configurarTabla();
         cargarCupones();
-        
         configurarEventos();
     }
 
@@ -248,17 +245,15 @@ public class FrmCupones extends javax.swing.JFrame {
     private void configurarFormulario() {
         txtIdCupon.setEditable(false);
         chkActivo.setSelected(true);
-        
         btnGuardar.setEnabled(true);
         btnModificar.setEnabled(false);
         btnDesactivar.setEnabled(false);
     }
-    
     private void configurarTabla() {
     DefaultTableModel modelo = new DefaultTableModel(){
         @Override
         public boolean isCellEditable(int row, int column) {
-            return false; //Para evitar editar directamente las celdas
+            return false;
         }
     };
         modelo.addColumn("ID");
@@ -273,7 +268,6 @@ public class FrmCupones extends javax.swing.JFrame {
         modelo.addColumn("Activo");
         tblCupones.setModel(modelo);
     }
-    
     private void cargarCupones() {
         DefaultTableModel modelo = (DefaultTableModel) tblCupones.getModel();
         modelo.setRowCount(0);
@@ -296,7 +290,6 @@ public class FrmCupones extends javax.swing.JFrame {
             modelo.addRow(fila);
         }
     }
-    
     private void cargarCuponSeleccionado() {
         int fila = tblCupones.getSelectedRow();
 
@@ -325,7 +318,6 @@ public class FrmCupones extends javax.swing.JFrame {
         btnModificar.setEnabled(true);
         btnDesactivar.setEnabled(true);
     }
-    
     private void configurarEventos() {
         tblCupones.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
@@ -333,7 +325,6 @@ public class FrmCupones extends javax.swing.JFrame {
             }
         });
     }
-    
     private Cupon obtenerCuponFormulario() {
         Cupon cupon = new Cupon();
 
@@ -353,7 +344,6 @@ public class FrmCupones extends javax.swing.JFrame {
 
         return cupon;
     }
-    
     private boolean validarFormulario() {
         if (txtIdPromocion.getText().trim().isEmpty() || txtCodigo.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Complete la promoción y el código.");
@@ -405,7 +395,6 @@ public class FrmCupones extends javax.swing.JFrame {
 
         return true;
     }
-    
     private void limpiarFormulario() {
         txtIdCupon.setText("");
         txtIdPromocion.setText("");
@@ -423,7 +412,6 @@ public class FrmCupones extends javax.swing.JFrame {
         txtIdPromocion.requestFocus();
     }
 
-    
     private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
         // TODO add your handling code here:
         limpiarFormulario();
@@ -436,9 +424,8 @@ public class FrmCupones extends javax.swing.JFrame {
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
         if (!validarFormulario()) {
-        return; //n
+        return;
         }
-        
         try {
             Cupon cupon = obtenerCuponFormulario();
             CuponDAO dao = new CuponDAO();
@@ -446,8 +433,8 @@ public class FrmCupones extends javax.swing.JFrame {
 
             if (idCupon != -1) {
                 JOptionPane.showMessageDialog(this, "Cupón registrado correctamente.");
-                cargarCupones(); //n
-                limpiarFormulario(); //n
+                cargarCupones();
+                limpiarFormulario();
             } else {
                 JOptionPane.showMessageDialog(this, "No se pudo registrar el cupón.");
             }

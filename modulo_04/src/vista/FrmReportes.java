@@ -187,7 +187,6 @@ public class FrmReportes extends javax.swing.JFrame {
         try {
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             if (tabla.getColumnCount()==0) throw new Exception("Primero consulte un reporte.");
-            // En esta entrega el botón solo muestra una confirmación; no escribe un archivo.
             javax.swing.JOptionPane.showMessageDialog(this,"PDF guardado correctamente");
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_exportarActionPerformed

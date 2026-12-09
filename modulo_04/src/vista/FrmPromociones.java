@@ -15,26 +15,21 @@ import java.sql.Timestamp;
  * @author Sthaicy08
  */
 public class FrmPromociones extends javax.swing.JFrame {
-    
     private PromocionDAO promocionDAO = new PromocionDAO();
-    
     private DefaultTableModel modeloElementos;
     private DefaultTableModel modeloPromociones;
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmPromociones.class.getName());
-    
 
     public FrmPromociones() {
         initComponents();
         cargarLives();
         configurarTabla();
-        configurarTablaElementos(); //NUEVO
-        configurarTipoPromocion(); //NUEVO
+        configurarTablaElementos();
+        configurarTipoPromocion();
         configurarFormulario();
         cargarPromociones();
         configurarEventos();
     }
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -506,7 +501,6 @@ public class FrmPromociones extends javax.swing.JFrame {
         tblPromociones.setModel(modeloPromociones);
     }
 
-    //NUEVO
     private void configurarTablaElementos() {
         modeloElementos = new DefaultTableModel(
             new Object[]{"ID", "Nombre", "Cantidad"}, 0
@@ -519,8 +513,6 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         tblElementosSeleccionados.setModel(modeloElementos);
     }
-    
-    //MODIFICADO
     private void configurarFormulario() {
         txtIdPromocion.setEditable(false);
 
@@ -549,7 +541,6 @@ public class FrmPromociones extends javax.swing.JFrame {
         configurarAlcance();
     }
 
-    //NUEVO
     private void cargarElementosDisponibles() {
         cmbElemento.removeAllItems();
 
@@ -569,8 +560,6 @@ public class FrmPromociones extends javax.swing.JFrame {
             }
         }
     }
-    
-    //NUEVO
     private void configurarAlcance() {
         String alcance = cmbAplicarA.getSelectedItem().toString();
 
@@ -584,8 +573,6 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         cargarElementosDisponibles();
     }
-    
-    //NUEVO
     private void agregarElemento() {
         if (cmbElemento.getSelectedItem() == null) {
             JOptionPane.showMessageDialog(this, "No hay elementos disponibles.");
@@ -627,8 +614,6 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         modeloElementos.addRow(new Object[]{id, nombre, cantidad});
     }
-    
-    //NUEVO
     private void quitarElemento() {
         int fila = tblElementosSeleccionados.getSelectedRow();
 
@@ -639,8 +624,6 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         modeloElementos.removeRow(fila);
     }
-    
-    //NUEVO
     private void configurarTipoPromocion() {
         String tipo = cmbTipo.getSelectedItem().toString();
         boolean usaValor = tipo.equals("PORCENTAJE") || tipo.equals("DESCUENTO_FIJO");
@@ -739,8 +722,6 @@ public class FrmPromociones extends javax.swing.JFrame {
         btnModificar.setEnabled(true);
         btnEliminar.setEnabled(true);
     }
-    
-    //NUEVO
     private void cargarAplicacionPromocion(int idPromocion, String alcance) {
         modeloElementos.setRowCount(0);
 
@@ -761,8 +742,6 @@ public class FrmPromociones extends javax.swing.JFrame {
             }
         }
     }
-    
-    
 
     private Promocion obtenerPromocionFormulario() {
         Promocion promocion = new Promocion();
@@ -807,7 +786,6 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         return promocion;
     }
-    
     private boolean validarFormulario() {
         if (txtNombre.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Ingrese el nombre de la promoción.");
@@ -988,13 +966,10 @@ public class FrmPromociones extends javax.swing.JFrame {
 
         txtNombre.requestFocus();
     }
-    
-    
     private void btnNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoActionPerformed
         // TODO add your handling code here:
         limpiarFormulario();       
     }//GEN-LAST:event_btnNuevoActionPerformed
-   
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
 
         if (!validarFormulario()) {
@@ -1135,7 +1110,6 @@ public class FrmPromociones extends javax.swing.JFrame {
     }//GEN-LAST:event_cmbLiveActionPerformed
 
 
-    
     /**
      * @param args the command line arguments
      */
@@ -1168,7 +1142,6 @@ public class FrmPromociones extends javax.swing.JFrame {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
 
-        
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new FrmPromociones().setVisible(true));
     }

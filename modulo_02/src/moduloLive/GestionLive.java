@@ -14,7 +14,6 @@ import java.util.ArrayList;
  * @author NEW
  */
 public class GestionLive {
-    
     private Connection conn;
 
     public GestionLive() {
@@ -55,7 +54,6 @@ public class GestionLive {
             for (int id : livesFinalizados) {
                 finalizarLive(id, false);
             }
-            
             String sqlProgramadosPasados =
                 "UPDATE lives "
               + "SET estado = 'CERRADO' "
@@ -71,7 +69,6 @@ public class GestionLive {
             System.out.println("Error al actualizar estados: " + e.getMessage());
         }
     }
-    
     public int verificarStock(int idLive, int idProducto) {
         int cantidad = 0;
 
@@ -152,8 +149,6 @@ public class GestionLive {
                 + e.getMessage());
         }
     }
-    
-    
     public boolean finalizarLive(int idLive, boolean cierreManual) {
         boolean autoCommitAnterior = true;
 
@@ -161,7 +156,6 @@ public class GestionLive {
             autoCommitAnterior = conn.getAutoCommit();
             conn.setAutoCommit(false);
 
-            // Bloquear el Live para evitar compras simultáneas.
             String sqlEstado =
                 "SELECT estado,id_anfitrion FROM lives "
               + "WHERE id_live = ? FOR UPDATE";
@@ -179,7 +173,6 @@ public class GestionLive {
                 }
             }
 
-            // Actualizar el estado del Live.
             String sqlFinalizar;
 
             if (cierreManual) {
@@ -203,7 +196,6 @@ public class GestionLive {
                 }
             }
 
-            // Liberar apartados que todavía estén activos.
             String sqlApartados =
                 "UPDATE apartados "
               + "SET estado = 'LIBERADO' "

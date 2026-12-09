@@ -2,12 +2,4 @@
 **/build/
 **/dist/
 **/nbproject/private/
-
-# Material de entrega y auxiliares: se mantienen fuera del repositorio.
-/documentacion/
-/pruebas/
-/entregables/
-/material_entrega/
-
-# Separar la salida del editor de la compilación de NetBeans.
 /.vscode/classes/

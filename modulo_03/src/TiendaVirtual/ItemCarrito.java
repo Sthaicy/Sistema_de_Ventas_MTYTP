@@ -21,7 +21,6 @@ public class ItemCarrito {
         this.cantidad = cantidad;
     }
 
-    // Getters y Setters
     public int getIdProducto() { return idProducto; }
     public String getNombre() { return nombre; }
     public double getPrecio() { return precio; }

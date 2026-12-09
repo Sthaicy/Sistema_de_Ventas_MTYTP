@@ -12,7 +12,6 @@ import java.sql.ResultSet;
  * @author LENOVO
  */
 public class HistorialGUI extends javax.swing.JFrame {
-    
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(HistorialGUI.class.getName());
 
     /**
@@ -21,7 +20,6 @@ public class HistorialGUI extends javax.swing.JFrame {
     public HistorialGUI() {
         initComponents();
     }
-    
     public void actualizarHistorial(int idCliente) {
         String[] titulos = {"Nro. Venta", "Fecha", "Total (Bs.)", "Estado", "Modalidad"};
         javax.swing.table.DefaultTableModel modeloHistorial = new javax.swing.table.DefaultTableModel(null, titulos){
@@ -53,7 +51,6 @@ public class HistorialGUI extends javax.swing.JFrame {
             javax.swing.JOptionPane.showMessageDialog(this, "Error al cargar el historial: " + e.getMessage());
         }
     }
-    
     private void mostrarDetallePedido(int idPedido) {
         String[] titulos = {"Producto", "Cantidad", "Precio Unitario (Bs.)", "Subtotal (Bs.)"};
         javax.swing.table.DefaultTableModel modeloDetalle = new javax.swing.table.DefaultTableModel(null, titulos);
@@ -178,9 +175,7 @@ public class HistorialGUI extends javax.swing.JFrame {
         // TODO add your handling code here:
         int filaSeleccionada = jTable1.getSelectedRow();
         if (filaSeleccionada != -1) {
-        // Obtenemos el ID del pedido de la primera columna (columna 0)
             int idPedido = Integer.parseInt(jTable1.getValueAt(filaSeleccionada, 0).toString());
-        // Si hacen doble clic, mostramos el detalle
             if (evt.getClickCount() == 2) {
                 mostrarDetallePedido(idPedido);
             }
