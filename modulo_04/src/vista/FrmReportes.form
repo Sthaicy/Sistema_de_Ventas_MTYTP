@@ -166,19 +166,28 @@
     <Component class="javax.swing.JComboBox" name="cmbTipo">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="6">
+          <StringArray count="12">
             <StringItem index="0" value="DIA" />
             <StringItem index="1" value="SEMANA" />
             <StringItem index="2" value="MES" />
             <StringItem index="3" value="MAS_VENDIDOS" />
             <StringItem index="4" value="MENOS_VENDIDOS" />
             <StringItem index="5" value="CLIENTES" />
+            <StringItem index="6" value="PEDIDOS_TIENDA" />
+            <StringItem index="7" value="PEDIDOS_POR_ESTADO" />
+            <StringItem index="8" value="ENTREGADOS_PERIODO" />
+            <StringItem index="9" value="LIVE_PERIODO" />
+            <StringItem index="10" value="TOP_10_INTEGRADO" />
+            <StringItem index="11" value="INGRESOS_INTEGRADOS" />
           </StringArray>
         </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="14" style="0" />
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="tipoActionPerformed" />
+      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;" />
       </AuxValues>

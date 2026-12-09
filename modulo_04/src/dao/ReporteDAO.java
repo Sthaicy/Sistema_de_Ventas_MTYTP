@@ -5,54 +5,50 @@ import java.sql.*;
 import javax.swing.table.DefaultTableModel;
 
 public class ReporteDAO {
+    private IntegracionDAO integracionDAO = new IntegracionDAO();
+
     public DefaultTableModel consultar(String tipo, String desde, String hasta, int categoria, String canal) throws SQLException {
-        String filtros=" v.estado IN ('CONFIRMADA','Y') AND v.fecha_hora>=? AND v.fecha_hora<DATE_ADD(?,INTERVAL 1 DAY) AND (?='TODOS' OR v.canal=?) ";
-        String sql;
+        Date inicio=Date.valueOf(desde), fin=Date.valueOf(hasta);
         if (tipo.equals("MAS_VENDIDOS") || tipo.equals("MENOS_VENDIDOS")) {
-            sql="SELECT p.codigo AS Codigo,p.nombre AS Producto,COALESCE(s.unidades,0) AS Unidades,COALESCE(s.importe,0) AS Importe "
-            + "FROM productos p LEFT JOIN (SELECT d.id_producto,SUM(d.cantidad) AS unidades,SUM(d.subtotal) AS importe FROM ventas v JOIN detalle_ventas d ON d.id_venta=v.id_venta WHERE "+filtros+" GROUP BY d.id_producto) s ON s.id_producto=p.id_producto "
-            + "WHERE p.activo=1 AND (?=0 OR p.id_categoria=?) ORDER BY Unidades "+(tipo.equals("MAS_VENDIDOS") ? "DESC" : "ASC")+",p.nombre";
-        } else if (tipo.equals("CLIENTES")) {
-            sql="SELECT c.id_cliente AS Cliente,CONCAT(c.nombre,' ',COALESCE(c.apellido,'')) AS Nombre,COUNT(DISTINCT v.id_venta) AS Compras,SUM(d.subtotal) AS Importe "
-            + "FROM ventas v JOIN clientes c ON c.id_cliente=v.id_cliente JOIN detalle_ventas d ON d.id_venta=v.id_venta JOIN productos p ON p.id_producto=d.id_producto WHERE "+filtros+"AND (?=0 OR p.id_categoria=?) GROUP BY c.id_cliente,c.nombre,c.apellido ORDER BY Importe DESC";
-        } else {
-            String periodo="DATE(v.fecha_hora)";
-            if (tipo.equals("SEMANA")) periodo="YEARWEEK(v.fecha_hora,3)";
-            if (tipo.equals("MES")) periodo="DATE_FORMAT(v.fecha_hora,'%Y-%m')";
-            sql="SELECT "+periodo+" AS Periodo,v.canal AS Canal,COUNT(DISTINCT v.id_venta) AS Ventas,SUM(d.cantidad) AS Unidades,SUM(d.cantidad*d.precio_unitario) AS Subtotal,SUM(d.descuento) AS Descuento,SUM(d.subtotal) AS Productos "
-            + "FROM ventas v JOIN detalle_ventas d ON d.id_venta=v.id_venta JOIN productos p ON p.id_producto=d.id_producto WHERE "+filtros+" AND (?=0 OR p.id_categoria=?) GROUP BY Periodo,v.canal ORDER BY Periodo,v.canal";
+            return tabla(integracionDAO.productosVendidos(inicio,fin,categoria,canal,tipo.equals("MENOS_VENDIDOS"),0),
+                    new int[]{1,2,3,4},new String[]{"Codigo","Producto","Unidades","Importe"});
         }
+        if (!tipo.equals("CLIENTES")) {
+            return tabla(integracionDAO.ventasPorPeriodo(inicio,fin,categoria,canal,tipo,0),
+                    new int[]{0,1,2,3,4,5,6},new String[]{"Periodo","Canal","Ventas","Unidades","Subtotal","Descuento","Productos"});
+        }
+        String sql="SELECT c.id_cliente AS Cliente,CONCAT(c.nombre,' ',COALESCE(c.apellido,'')) AS Nombre,COUNT(DISTINCT v.id_venta) AS Compras,SUM(d.subtotal) AS Importe "
+            + "FROM ventas v JOIN clientes c ON c.id_cliente=v.id_cliente JOIN detalle_ventas d ON d.id_venta=v.id_venta JOIN productos p ON p.id_producto=d.id_producto "
+            + "WHERE v.estado IN ('CONFIRMADA','Y') AND v.fecha_hora>=? AND v.fecha_hora<DATE_ADD(?,INTERVAL 1 DAY) AND (?='TODOS' OR v.canal=?) "
+            + "AND (?=0 OR p.id_categoria=?) GROUP BY c.id_cliente,c.nombre,c.apellido ORDER BY Importe DESC";
         try (Connection cn=ConexionSistema.conectar(); PreparedStatement ps=cn.prepareStatement(sql)) {
-            ps.setString(1,desde);
-            ps.setString(2,hasta);
+            ps.setDate(1,inicio);
+            ps.setDate(2,fin);
             ps.setString(3,canal);
             ps.setString(4,canal);
             ps.setInt(5,categoria);
             ps.setInt(6,categoria);
-            try (ResultSet rs=ps.executeQuery()) {
-                return tabla(rs);
-            }
+            try (ResultSet rs=ps.executeQuery()) { return tabla(rs); }
         }
     }
     public String resumen(String desde,String hasta,int categoria,String canal) throws SQLException {
-        String sql="SELECT v.canal,SUM(d.subtotal) FROM ventas v JOIN detalle_ventas d ON d.id_venta=v.id_venta JOIN productos p ON p.id_producto=d.id_producto "
-        + "WHERE v.estado IN ('CONFIRMADA','Y') AND v.fecha_hora>=? AND v.fecha_hora<DATE_ADD(?,INTERVAL 1 DAY) AND (?=0 OR p.id_categoria=?) AND (?='TODOS' OR v.canal=?) GROUP BY v.canal";
         double live=0,tienda=0;
-        try (Connection cn=ConexionSistema.conectar(); PreparedStatement ps=cn.prepareStatement(sql)) {
-            ps.setString(1,desde);
-            ps.setString(2,hasta);
-            ps.setInt(3,categoria);
-            ps.setInt(4,categoria);
-            ps.setString(5,canal);
-            ps.setString(6,canal);
-            try (ResultSet rs=ps.executeQuery()) {
-                while (rs.next()) {
-                    if (rs.getString(1).equals("LIVE")) live=rs.getDouble(2);
-                    else tienda=rs.getDouble(2);
-                }
-            }
+        for (Object[] fila : integracionDAO.ventasPorPeriodo(Date.valueOf(desde),Date.valueOf(hasta),categoria,canal,"TOTAL",0)) {
+            if (fila[1].equals("LIVE")) live=((Number)fila[6]).doubleValue();
+            else tienda=((Number)fila[6]).doubleValue();
         }
         return String.format(java.util.Locale.US,"Live: Bs %.2f   Tienda: Bs %.2f   Total productos: Bs %.2f",live,tienda,live+tienda);
+    }
+    private DefaultTableModel tabla(java.util.ArrayList<Object[]> filas,int[] indices,String[] columnas) {
+        DefaultTableModel modelo=new DefaultTableModel(columnas,0) {
+            @Override public boolean isCellEditable(int fila,int columna) { return false; }
+        };
+        for (Object[] datos : filas) {
+            Object[] fila=new Object[indices.length];
+            for (int i=0;i<indices.length;i++) fila[i]=datos[indices[i]];
+            modelo.addRow(fila);
+        }
+        return modelo;
     }
     public static DefaultTableModel tabla(ResultSet rs) throws SQLException {
         DefaultTableModel modelo=new DefaultTableModel() {

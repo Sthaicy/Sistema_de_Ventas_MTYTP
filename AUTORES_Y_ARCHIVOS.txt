@@ -163,6 +163,7 @@ ARCHIVOS JAVA:
 - modulo_04/src/dao/CuponDAO.java: Registro, consulta, modificación y desactivación de cupones.
 - modulo_04/src/dao/PromocionDAO.java: Persistencia de promociones, productos/categorías asociados y selección de lives.
 - modulo_04/src/dao/ReglaPromocionDAO.java: Registro, consulta, modificación y eliminación de reglas de promociones.
+- modulo_04/src/dao/IntegracionDAO.java: Consultas de pedidos de tienda, estados, entregados por período, ventas live, diez productos más vendidos e ingresos integrados; utilizado por FrmReportes.
 - modulo_04/src/dao/ReporteDAO.java: Consultas estadísticas, comprobantes de ventas y resumen de lives; conversión a tablas Swing.
 - modulo_04/src/inicioSesion/MenuComercial.java: Menú de promociones, cupones, reglas y reportes.
 - modulo_04/src/modelo/CalculoPromociones.java: Selección y cálculo de descuentos; validación y registro del uso de cupones.

@@ -2,6 +2,7 @@ package vista;
 
 public class FrmReportes extends javax.swing.JFrame {
     private dao.ReporteDAO reportes=new dao.ReporteDAO();
+    private dao.IntegracionDAO integracionDAO=new dao.IntegracionDAO();
 
     public FrmReportes() {
         initComponents();
@@ -32,7 +33,7 @@ public class FrmReportes extends javax.swing.JFrame {
         cmbCanal = new javax.swing.JComboBox<>();
         cmbCanal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"TODOS","LIVE","TIENDA"}));
         cmbTipo = new javax.swing.JComboBox<>();
-        cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"DIA","SEMANA","MES","MAS_VENDIDOS","MENOS_VENDIDOS","CLIENTES"}));
+        cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"DIA","SEMANA","MES","MAS_VENDIDOS","MENOS_VENDIDOS","CLIENTES","PEDIDOS_TIENDA","PEDIDOS_POR_ESTADO","ENTREGADOS_PERIODO","LIVE_PERIODO","TOP_10_INTEGRADO","INGRESOS_INTEGRADOS"}));
         btnConsultar = new javax.swing.JButton();
         btnConsultar.setText("Consultar");
         btnConsultar.addActionListener(this::consultarActionPerformed);
@@ -156,12 +157,17 @@ public class FrmReportes extends javax.swing.JFrame {
                     .addComponent(btnVolver, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(10)
                 .addGap(8)));
+        cmbTipo.addActionListener(this::tipoActionPerformed);
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void consultarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_consultarActionPerformed
         try {
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
+            if (cmbTipo.getSelectedIndex()>=6) {
+                consultarIntegracion();
+                return;
+            }
             java.time.LocalDate desde=java.time.LocalDate.parse(txtDesde.getText().trim());
             java.time.LocalDate hasta=java.time.LocalDate.parse(txtHasta.getText().trim());
             if (desde.isAfter(hasta)) throw new Exception("La fecha inicial debe ser anterior a la final.");
@@ -172,6 +178,54 @@ public class FrmReportes extends javax.swing.JFrame {
             lblResumen.setText(resumen);
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_consultarActionPerformed
+
+    private void tipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tipoActionPerformed
+        boolean filtros=cmbTipo.getSelectedIndex()<6;
+        cmbCategoria.setEnabled(filtros);
+        cmbCanal.setEnabled(filtros);
+        boolean fechas=cmbTipo.getSelectedIndex()!=6 && cmbTipo.getSelectedIndex()!=7;
+        txtDesde.setEnabled(fechas);
+        txtHasta.setEnabled(fechas);
+        lblResumen.setText("");
+    }//GEN-LAST:event_tipoActionPerformed
+
+    private void consultarIntegracion() {
+        String tipo=cmbTipo.getSelectedItem().toString();
+        java.util.ArrayList<Object[]> filas;
+        String[] columnas;
+        if (tipo.equals("PEDIDOS_TIENDA")) {
+            filas=integracionDAO.listarPedidosTienda();
+            columnas=new String[]{"Pedido","Fecha","Cliente","Total","Estado"};
+        } else if (tipo.equals("PEDIDOS_POR_ESTADO")) {
+            filas=integracionDAO.resumenPedidosPorEstado();
+            columnas=new String[]{"Estado","Pedidos","Importe"};
+        } else {
+            java.sql.Date desde=java.sql.Date.valueOf(txtDesde.getText().trim());
+            java.sql.Date hasta=java.sql.Date.valueOf(txtHasta.getText().trim());
+            if (desde.after(hasta)) throw new IllegalArgumentException("La fecha inicial debe ser anterior a la final.");
+            switch (tipo) {
+                case "ENTREGADOS_PERIODO":
+                    filas=integracionDAO.pedidosEntregadosPorPeriodo(desde,hasta);
+                    columnas=new String[]{"Fecha de compra","Pedidos entregados","Importe"};
+                    break;
+                case "LIVE_PERIODO":
+                    filas=integracionDAO.ventasLivePorPeriodo(desde,hasta);
+                    columnas=new String[]{"Fecha","Ventas live","Importe"};
+                    break;
+                case "TOP_10_INTEGRADO":
+                    filas=integracionDAO.productosMasVendidos(desde,hasta);
+                    columnas=new String[]{"Producto ID","Producto","Unidades","Importe"};
+                    break;
+                default:
+                    filas=integracionDAO.resumenIngresosIntegrados(desde,hasta);
+                    columnas=new String[]{"Ventas live","Ingresos live","Pedidos tienda entregados","Ingresos tienda","Total"};
+            }
+        }
+        tabla.setModel(new javax.swing.table.DefaultTableModel(filas.toArray(new Object[0][]),columnas) {
+            @Override public boolean isCellEditable(int fila,int columna) { return false; }
+        });
+        lblResumen.setText(tipo+": "+filas.size()+" resultados"+(txtDesde.isEnabled() ? "" : " (todos los períodos)"));
+    }
 
     private void exportarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_exportarActionPerformed
         try {
