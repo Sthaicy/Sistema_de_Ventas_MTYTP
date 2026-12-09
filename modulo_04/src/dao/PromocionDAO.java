@@ -46,11 +46,14 @@ public class PromocionDAO {
             sentencia.setString(12, promocion.getAlcance());
             sentencia.setDouble(13, promocion.getPrecioCombo());
 
+            integracion.Sesion.exigir("COMERCIAL", "ADMINISTRADOR");
             sentencia.executeUpdate();
 
             ResultSet resultado = sentencia.getGeneratedKeys();
             if (resultado.next()) {
-                return resultado.getInt(1);
+                int id = resultado.getInt(1);
+                integracion.DatosSistema.auditar(conexion, "CREAR", "promociones", id, promocion.getNombre());
+                return id;
             }
 
         } catch (Exception e) {
@@ -143,7 +146,10 @@ public class PromocionDAO {
             sentencia.setDouble(13, promocion.getPrecioCombo());
             sentencia.setInt(14, promocion.getIdPromocion());
 
-            return sentencia.executeUpdate() > 0;
+            integracion.Sesion.exigir("COMERCIAL", "ADMINISTRADOR");
+            boolean guardado = sentencia.executeUpdate() > 0;
+            if (guardado) integracion.DatosSistema.auditar(conexion, "MODIFICAR", "promociones", promocion.getIdPromocion(), promocion.getNombre());
+            return guardado;
 
         } catch (Exception e) {
             System.out.println("Error al actualizar promoción: " + e.getMessage());
@@ -454,39 +460,4 @@ public class PromocionDAO {
         return promocion;
     }
 
-    public int guardarCompleta(Promocion p, javax.swing.table.DefaultTableModel elementos, boolean modificar) throws java.sql.SQLException {
-        integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
-        if (p.getTipo().equals("COMBO") && (!p.getAlcance().equals("PRODUCTO") || elementos.getRowCount()==0)) throw new java.sql.SQLException("El combo necesita productos y cantidades.");
-        if (!Timestamp.valueOf(p.getFechaFin()).after(Timestamp.valueOf(p.getFechaInicio()))) throw new java.sql.SQLException("La fecha final debe ser posterior a la inicial.");
-        String sql=modificar ? "UPDATE promociones SET nombre=?,descripcion=?,tipo=?,valor=?,monto_minimo=?,fecha_inicio=?,fecha_fin=?,id_live=?,prioridad=?,activo=?,modo_aplicacion=?,alcance=?,precio_combo=? WHERE id_promocion=?"
-                : "INSERT INTO promociones(nombre,descripcion,tipo,valor,monto_minimo,fecha_inicio,fecha_fin,id_live,prioridad,activo,modo_aplicacion,alcance,precio_combo) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
-        try (Connection cn=Conexion.conectar()) {
-            cn.setAutoCommit(false);
-            try {
-                int id=p.getIdPromocion();
-                try (PreparedStatement ps=cn.prepareStatement(sql,java.sql.Statement.RETURN_GENERATED_KEYS)) {
-                    ps.setString(1,p.getNombre()); ps.setString(2,p.getDescripcion()); ps.setString(3,p.getTipo()); ps.setDouble(4,p.getValor()); ps.setDouble(5,p.getMontoMinimo());
-                    ps.setTimestamp(6,Timestamp.valueOf(p.getFechaInicio())); ps.setTimestamp(7,Timestamp.valueOf(p.getFechaFin()));
-                    if (p.getIdLive()==null) ps.setNull(8,Types.INTEGER); else ps.setInt(8,p.getIdLive());
-                    ps.setInt(9,p.getPrioridad()); ps.setBoolean(10,p.isActivo()); ps.setString(11,p.getModoAplicacion()); ps.setString(12,p.getAlcance()); ps.setDouble(13,p.getPrecioCombo());
-                    if (modificar) ps.setInt(14,id);
-                    ps.executeUpdate(); if (!modificar) id=integracion.DatosSistema.clave(ps);
-                }
-                for (String tabla:new String[]{"promocion_productos","promocion_categorias"}) {
-                    try (PreparedStatement ps=cn.prepareStatement("DELETE FROM "+tabla+" WHERE id_promocion=?")) { ps.setInt(1,id); ps.executeUpdate(); }
-                }
-                if (!p.getAlcance().equals("COMPRA")) {
-                    boolean producto=p.getAlcance().equals("PRODUCTO");
-                    String relacion=producto ? "INSERT INTO promocion_productos(id_promocion,id_producto,cantidad_requerida) VALUES (?,?,?)" : "INSERT INTO promocion_categorias(id_promocion,id_categoria) VALUES (?,?)";
-                    for (int fila=0;fila<elementos.getRowCount();fila++) try (PreparedStatement ps=cn.prepareStatement(relacion)) {
-                        ps.setInt(1,id); ps.setInt(2,Integer.parseInt(elementos.getValueAt(fila,0).toString()));
-                        if (producto) ps.setInt(3,Integer.parseInt(elementos.getValueAt(fila,2).toString()));
-                        ps.executeUpdate();
-                    }
-                }
-                integracion.DatosSistema.auditar(cn,modificar ? "MODIFICAR" : "CREAR","promociones",id,p.getNombre());
-                cn.commit(); return id;
-            } catch (java.sql.SQLException | RuntimeException e) { cn.rollback(); throw e; }
-        }
-    }
 }

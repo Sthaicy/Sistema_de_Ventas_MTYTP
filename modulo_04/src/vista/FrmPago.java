@@ -149,9 +149,9 @@ public class FrmPago extends javax.swing.JDialog {
 
     private void confirmarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_confirmarActionPerformed
         try {
-            if (resultado==null || !cuponCalculado.equals(txtCupon.getText().trim())) throw new Exception("Pulse Calcular para actualizar el cupón.");
-            if (txtTransaccion.getText().trim().isEmpty()) throw new Exception("Escriba el número de transacción simulado.");
-            if (modelo.CalculoPromociones.redondear(getMonto())!=resultado.total) throw new Exception("El monto pagado no coincide con el total.");
+            if (resultado==null || !cuponCalculado.equals(txtCupon.getText().trim())) throw new Exception("Calcule el total antes de confirmar.");
+            if (txtTransaccion.getText().trim().isEmpty()) throw new Exception("Ingrese el número de transacción.");
+            if (modelo.CalculoPromociones.redondear(getMonto())!=resultado.total) throw new Exception("El monto debe coincidir con el total.");
             confirmado=true; dispose();
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_confirmarActionPerformed

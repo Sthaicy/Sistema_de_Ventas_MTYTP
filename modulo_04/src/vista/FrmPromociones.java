@@ -996,12 +996,36 @@ public class FrmPromociones extends javax.swing.JFrame {
     }//GEN-LAST:event_btnNuevoActionPerformed
    
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
-        if (!validarFormulario()) return;
+
+        if (!validarFormulario()) {
+            return;
+        }
+
         try {
-            promocionDAO.guardarCompleta(obtenerPromocionFormulario(),modeloElementos,false);
-            JOptionPane.showMessageDialog(this,"Promoción y relaciones guardadas.");
-            cargarPromociones(); limpiarFormulario();
-        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
+            Promocion promocion = obtenerPromocionFormulario();
+
+            int idPromocion = promocionDAO.insertar(promocion);
+
+            if (idPromocion == -1) {
+                JOptionPane.showMessageDialog(this, "No se pudo registrar la promoción.");
+                return;
+            }
+
+            boolean guardado = guardarAplicacionPromocion(idPromocion);
+
+            if (guardado) {
+                JOptionPane.showMessageDialog(this, "Promoción registrada correctamente.");
+            } else {
+                JOptionPane.showMessageDialog(this,
+                    "La promoción se registró, pero hubo un problema al guardar sus relaciones.");
+            }
+
+            cargarPromociones();
+            limpiarFormulario();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al guardar: " + e.getMessage());
+        }
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void cmbTipoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTipoActionPerformed
@@ -1014,12 +1038,53 @@ public class FrmPromociones extends javax.swing.JFrame {
     }//GEN-LAST:event_txtIdPromocionActionPerformed
 
     private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
-        if (!validarFormulario()) return;
+        if (txtIdPromocion.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Seleccione una promoción.");
+            return;
+        }
+
+        if (!validarFormulario()) {
+            return;
+        }
+
+        int respuesta = JOptionPane.showConfirmDialog(
+            this,
+            "¿Desea guardar los cambios?",
+            "Confirmar modificación",
+            JOptionPane.YES_NO_OPTION
+        );
+
+        if (respuesta != JOptionPane.YES_OPTION) {
+            return;
+        }
+
         try {
-            promocionDAO.guardarCompleta(obtenerPromocionFormulario(),modeloElementos,true);
-            JOptionPane.showMessageDialog(this,"Promoción y relaciones guardadas.");
-            cargarPromociones(); limpiarFormulario();
-        } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }
+            Promocion promocion = obtenerPromocionFormulario();
+
+            if (!promocionDAO.actualizar(promocion)) {
+                JOptionPane.showMessageDialog(this, "No se pudo modificar la promoción.");
+                return;
+            }
+
+            promocionDAO.eliminarRelaciones(promocion.getIdPromocion());
+
+            boolean guardado = guardarAplicacionPromocion(
+                promocion.getIdPromocion()
+            );
+
+            if (guardado) {
+                JOptionPane.showMessageDialog(this, "Promoción modificada correctamente.");
+            } else {
+                JOptionPane.showMessageDialog(this,
+                    "La promoción se modificó, pero hubo un problema al guardar sus relaciones.");
+            }
+
+            cargarPromociones();
+            limpiarFormulario();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al modificar: " + e.getMessage());
+        }
     }//GEN-LAST:event_btnModificarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed

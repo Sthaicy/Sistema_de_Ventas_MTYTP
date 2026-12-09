@@ -107,37 +107,44 @@ public class CalculoPromociones {
         // EXCLUSION queda respetada porque nunca se acumulan promociones en una compra.
     }
     private double[] descuentoPromocion(Connection cn, int id, ArrayList<LineaCompra> lineas) throws SQLException {
-        double[] descuentos=new double[lineas.size()];
-        try (PreparedStatement ps=cn.prepareStatement("SELECT * FROM promociones WHERE id_promocion=?")) {
-            ps.setInt(1,id);
-            try (ResultSet rs=ps.executeQuery()) {
+        double[] descuentos = new double[lineas.size()];
+        try (PreparedStatement ps = cn.prepareStatement("SELECT * FROM promociones WHERE id_promocion=?")) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
                 rs.next();
-                String tipo=rs.getString("tipo"), alcance=rs.getString("alcance");
-                double valor=rs.getDouble("valor"), base=0;
-                boolean[] aplica=new boolean[lineas.size()];
-                for (int i=0;i<lineas.size();i++) {
-                    LineaCompra linea=lineas.get(i);
-                    aplica[i]=alcance.equals("COMPRA") || pertenece(cn,id,linea,alcance);
-                    if (aplica[i]) base+=linea.importe();
+                String tipo = rs.getString("tipo");
+                String alcance = rs.getString("alcance");
+                double valor = rs.getDouble("valor");
+                if (tipo.equals("COMBO")) return descuentoCombo(cn, id, lineas, rs.getDouble("precio_combo"));
+
+                // Cargar una sola vez los productos o categorías de la promoción.
+                ArrayList<Integer> elementos = new ArrayList<>();
+                if (!alcance.equals("COMPRA")) {
+                    String sql = alcance.equals("PRODUCTO")
+                            ? "SELECT id_producto FROM promocion_productos WHERE id_promocion=?"
+                            : "SELECT id_categoria FROM promocion_categorias WHERE id_promocion=?";
+                    try (PreparedStatement relacion = cn.prepareStatement(sql)) {
+                        relacion.setInt(1, id);
+                        try (ResultSet filas = relacion.executeQuery()) {
+                            while (filas.next()) elementos.add(filas.getInt(1));
+                        }
+                    }
                 }
-                if (tipo.equals("COMBO")) return descuentoCombo(cn,id,lineas,rs.getDouble("precio_combo"));
-                if (tipo.equals("DOS_POR_UNO")) {
-                    for (int i=0;i<lineas.size();i++) if (aplica[i]) descuentos[i]=dosPorUno(lineas.get(i).cantidad,lineas.get(i).precio);
-                } else if (base>0) {
-                    double total=tipo.equals("PORCENTAJE") ? porcentaje(base,Math.min(100,Math.max(0,valor))) : fijo(base,valor);
-                    repartir(lineas,aplica,base,total,descuentos);
+                double[] bases = new double[lineas.size()];
+                double base = 0;
+                for (int i = 0; i < lineas.size(); i++) {
+                    LineaCompra linea = lineas.get(i);
+                    int elemento = alcance.equals("PRODUCTO") ? linea.idProducto : linea.idCategoria;
+                    if (alcance.equals("COMPRA") || elementos.contains(elemento)) {
+                        bases[i] = linea.importe();
+                        base += bases[i];
+                        if (tipo.equals("DOS_POR_UNO")) descuentos[i] = dosPorUno(linea.cantidad, linea.precio);
+                    }
                 }
-            }
-        }
-        return descuentos;
-    }
-    private boolean pertenece(Connection cn, int id, LineaCompra linea, String alcance) throws SQLException {
-        String sql=alcance.equals("PRODUCTO") ? "SELECT 1 FROM promocion_productos WHERE id_promocion=? AND id_producto=?" : "SELECT 1 FROM promocion_categorias WHERE id_promocion=? AND id_categoria=?";
-        try (PreparedStatement ps=cn.prepareStatement(sql)) {
-            ps.setInt(1,id);
-            ps.setInt(2,alcance.equals("PRODUCTO") ? linea.idProducto : linea.idCategoria);
-            try (ResultSet rs=ps.executeQuery()) {
-                return rs.next();
+                if (tipo.equals("DOS_POR_UNO")) return descuentos;
+                double total = tipo.equals("PORCENTAJE")
+                        ? porcentaje(base, Math.min(100, Math.max(0, valor))) : fijo(base, valor);
+                return repartir(bases, total);
             }
         }
     }
@@ -163,25 +170,30 @@ public class CalculoPromociones {
             }
         }
         if (elementos==0 || grupos==0) return descuentos;
-        double base=0;
-        for (int i=0;i<lineas.size();i++) base+=necesarias[i]*grupos*lineas.get(i).precio;
-        double total=combo(base,precioCombo,grupos), pendiente=total;
-        int ultimo=-1;
-        for (int i=0;i<lineas.size();i++) if (necesarias[i]>0) ultimo=i;
-        for (int i=0;i<lineas.size();i++) if (necesarias[i]>0 && base>0) {
-            descuentos[i]=i==ultimo ? redondear(pendiente) : Math.min(redondear(pendiente),redondear(total*necesarias[i]*grupos*lineas.get(i).precio/base));
-            pendiente=redondear(pendiente-descuentos[i]);
+        double base = 0;
+        double[] bases = new double[lineas.size()];
+        for (int i = 0; i < lineas.size(); i++) {
+            bases[i] = necesarias[i] * grupos * lineas.get(i).precio;
+            base += bases[i];
+        }
+        return repartir(bases, combo(base, precioCombo, grupos));
+    }
+    // La misma distribución sirve para porcentajes, descuentos fijos y combos.
+    private double[] repartir(double[] bases, double total) {
+        double[] descuentos = new double[bases.length];
+        double base = 0;
+        int ultimo = -1;
+        for (int i = 0; i < bases.length; i++) {
+            base += bases[i];
+            if (bases[i] > 0) ultimo = i;
+        }
+        double pendiente = total;
+        for (int i = 0; i < bases.length; i++) if (bases[i] > 0) {
+            descuentos[i] = i == ultimo ? redondear(pendiente)
+                    : Math.min(redondear(pendiente), redondear(total * bases[i] / base));
+            pendiente = redondear(pendiente - descuentos[i]);
         }
         return descuentos;
-    }
-    private void repartir(ArrayList<LineaCompra> lineas,boolean[] aplica,double base,double total,double[] descuentos) {
-        double pendiente=total;
-        int ultimo=-1;
-        for (int i=0;i<lineas.size();i++) if (aplica[i]) ultimo=i;
-        for (int i=0;i<lineas.size();i++) if (aplica[i]) {
-            descuentos[i]=i==ultimo ? redondear(pendiente) : Math.min(redondear(pendiente),redondear(total*lineas.get(i).importe()/base));
-            pendiente=redondear(pendiente-descuentos[i]);
-        }
     }
     public void registrarUso(Connection cn, ResultadoCompra resultado, int cliente, int venta) throws SQLException {
         if (resultado.idCupon==0) return;

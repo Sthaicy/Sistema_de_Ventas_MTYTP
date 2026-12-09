@@ -28,7 +28,7 @@ public class ReglaPromocionDAO {
             sentencia.setString(4, regla.getDescripcion());
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             boolean guardado=sentencia.executeUpdate()>0;
-            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","reglas_promocion",0,sql);
+            if (guardado) integracion.DatosSistema.auditar(conexion,"CREAR","reglas_promocion",0,"Regla creada");
             return guardado;
         } catch (Exception e) {
             System.out.println("Error al registrar regla: " + e.getMessage());
@@ -83,7 +83,7 @@ public class ReglaPromocionDAO {
             sentencia.setInt(5, regla.getIdRegla());
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             boolean guardado=sentencia.executeUpdate()>0;
-            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","reglas_promocion",0,sql);
+            if (guardado) integracion.DatosSistema.auditar(conexion,"MODIFICAR","reglas_promocion",regla.getIdRegla(),"Regla modificada");
             return guardado;
         } catch (Exception e) {
             System.out.println("Error al modificar regla: " + e.getMessage());
@@ -99,7 +99,7 @@ public class ReglaPromocionDAO {
             sentencia.setInt(1, idRegla);
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             boolean guardado=sentencia.executeUpdate()>0;
-            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","reglas_promocion",0,sql);
+            if (guardado) integracion.DatosSistema.auditar(conexion,"ELIMINAR","reglas_promocion",idRegla,"Regla eliminada");
             return guardado;
         } catch (Exception e) {
             System.out.println("Error al eliminar regla: " + e.getMessage());

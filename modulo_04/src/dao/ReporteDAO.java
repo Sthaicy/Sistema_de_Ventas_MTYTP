@@ -52,7 +52,7 @@ public class ReporteDAO {
                 }
             }
         }
-        return String.format(java.util.Locale.US,"Productos vendidos: Live Bs %.2f   Tienda Bs %.2f   Total Bs %.2f (envío separado en comprobantes)",live,tienda,live+tienda);
+        return String.format(java.util.Locale.US,"Live: Bs %.2f   Tienda: Bs %.2f   Total productos: Bs %.2f",live,tienda,live+tienda);
     }
     public static DefaultTableModel tabla(ResultSet rs) throws SQLException {
         DefaultTableModel modelo=new DefaultTableModel() {
@@ -78,13 +78,13 @@ public class ReporteDAO {
         }
     }
     public String cabeceraVenta(int venta) throws SQLException {
-        String sql="SELECT v.id_cliente,v.fecha_hora,v.canal,v.total,CONCAT(c.nombre,' ',COALESCE(c.apellido,'')),COALESCE(p.costo_envio,0),COALESCE(pa.numero_transaccion,'Sin registro') FROM ventas v JOIN clientes c ON c.id_cliente=v.id_cliente LEFT JOIN pedidos p ON p.id_pedido=v.id_pedido LEFT JOIN pagos pa ON pa.id_pedido=p.id_pedido WHERE v.id_venta=?";
+        String sql="SELECT v.id_cliente,v.fecha_hora,v.total,CONCAT(c.nombre,' ',COALESCE(c.apellido,'')) FROM ventas v JOIN clientes c ON c.id_cliente=v.id_cliente WHERE v.id_venta=?";
         try (Connection cn=ConexionSistema.conectar(); PreparedStatement ps=cn.prepareStatement(sql)) {
             ps.setInt(1,venta);
             try (ResultSet rs=ps.executeQuery()) {
                 if (!rs.next()) throw new SQLException("La venta no existe.");
                 if (integracion.Sesion.rol.equals("CLIENTE") && integracion.Sesion.idCliente!=rs.getInt(1)) throw new SQLException("La venta pertenece a otro cliente.");
-                return "Venta #"+venta+". Cliente: "+rs.getString(5)+". Fecha: "+rs.getString(2)+". Canal: "+rs.getString(3)+". Envío: Bs "+rs.getString(6)+". Total pagado: Bs "+rs.getString(4)+". Transacción: "+rs.getString(7);
+                return "Venta #"+venta+". Cliente: "+rs.getString(4)+". Fecha: "+rs.getString(2)+". Total: Bs "+rs.getString(3);
             }
         }
     }
@@ -98,12 +98,12 @@ public class ReporteDAO {
         }
     }
     public String cabeceraLive(int live) throws SQLException {
-        try (Connection cn=ConexionSistema.conectar(); PreparedStatement ps=cn.prepareStatement("SELECT fecha,hora_inicio,hora_fin,estado,TIMESTAMPDIFF(MINUTE,TIMESTAMP(fecha,hora_inicio),TIMESTAMP(fecha,hora_fin)) FROM lives WHERE id_live=?")) {
+        try (Connection cn=ConexionSistema.conectar(); PreparedStatement ps=cn.prepareStatement("SELECT fecha,estado FROM lives WHERE id_live=?")) {
             ps.setInt(1,live);
             try (ResultSet rs=ps.executeQuery()) {
                 if (!rs.next()) throw new SQLException("El live no existe.");
-                if (!rs.getString(4).equals("CERRADO")) throw new SQLException("El resumen de cierre requiere un live cerrado.");
-                return "Live #"+live+". Fecha: "+rs.getString(1)+". Inicio: "+rs.getString(2)+". Fin: "+rs.getString(3)+". Duración: "+rs.getInt(5)+" minutos. Productos ordenados del más vendido al menos vendido.";
+                if (!rs.getString(2).equals("CERRADO")) throw new SQLException("El resumen de cierre requiere un live cerrado.");
+                return "Live #"+live+". Fecha: "+rs.getString(1)+".";
             }
         }
     }

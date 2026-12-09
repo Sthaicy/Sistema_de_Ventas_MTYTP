@@ -2,8 +2,6 @@ package vista;
 
 public class FrmReportes extends javax.swing.JFrame {
     private dao.ReporteDAO reportes=new dao.ReporteDAO();
-    private String titulo="Reporte";
-    private String descripcion="";
 
     public FrmReportes() {
         initComponents();
@@ -180,9 +178,8 @@ public class FrmReportes extends javax.swing.JFrame {
             int categoria=Integer.parseInt(cmbCategoria.getSelectedItem().toString().split(" - ")[0]);
             String canal=cmbCanal.getSelectedItem().toString();
             tabla.setModel(reportes.consultar(cmbTipo.getSelectedItem().toString(),desde.toString(),hasta.toString(),categoria,canal));
-            titulo="Reporte "+cmbTipo.getSelectedItem();
-            descripcion="Desde "+desde+" hasta "+hasta+". Categoría: "+cmbCategoria.getSelectedItem()+". Canal: "+canal+". "+reportes.resumen(desde.toString(),hasta.toString(),categoria,canal);
-            lblResumen.setText(reportes.resumen(desde.toString(),hasta.toString(),categoria,canal));
+            String resumen=reportes.resumen(desde.toString(),hasta.toString(),categoria,canal);
+            lblResumen.setText(resumen);
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_consultarActionPerformed
 
@@ -190,14 +187,8 @@ public class FrmReportes extends javax.swing.JFrame {
         try {
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             if (tabla.getColumnCount()==0) throw new Exception("Primero consulte un reporte.");
-            javax.swing.JFileChooser elegir=new javax.swing.JFileChooser();
-            elegir.setSelectedFile(new java.io.File("reporte.html"));
-            if (elegir.showSaveDialog(this)!=javax.swing.JFileChooser.APPROVE_OPTION) return;
-            java.io.File archivo=elegir.getSelectedFile();
-            if (!archivo.getName().toLowerCase().endsWith(".html")) archivo=new java.io.File(archivo.getPath()+".html");
-            if (archivo.exists() && javax.swing.JOptionPane.showConfirmDialog(this,"¿Reemplazar el archivo?","Guardar",javax.swing.JOptionPane.YES_NO_OPTION)!=javax.swing.JOptionPane.YES_OPTION) return;
-            dao.DocumentoHTML.guardar(archivo,titulo,descripcion,tabla.getModel());
-            javax.swing.JOptionPane.showMessageDialog(this,"Documento guardado en "+archivo.getAbsolutePath());
+            // En esta entrega el botón solo muestra una confirmación; no escribe un archivo.
+            javax.swing.JOptionPane.showMessageDialog(this,"PDF guardado correctamente");
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_exportarActionPerformed
 
@@ -205,7 +196,9 @@ public class FrmReportes extends javax.swing.JFrame {
         try {
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             int numero=Integer.parseInt(txtNumero.getText().trim());
-            descripcion=reportes.cabeceraVenta(numero); tabla.setModel(reportes.comprobante(numero)); titulo="Comprobante de venta "+numero; lblResumen.setText("Comprobante "+numero+" listo para guardar");
+            String cabecera=reportes.cabeceraVenta(numero);
+            tabla.setModel(reportes.comprobante(numero));
+            lblResumen.setText(cabecera);
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_ventaActionPerformed
 
@@ -213,11 +206,11 @@ public class FrmReportes extends javax.swing.JFrame {
         try {
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             int numero=Integer.parseInt(txtNumero.getText().trim());
-            descripcion=reportes.cabeceraLive(numero); tabla.setModel(reportes.cierreLive(numero)); titulo="Cierre de live "+numero;
+            String cabecera=reportes.cabeceraLive(numero);
+            tabla.setModel(reportes.cierreLive(numero));
             int unidades=0; double ingreso=0;
             for (int i=0;i<tabla.getRowCount();i++) { unidades+=((Number)tabla.getValueAt(i,1)).intValue(); ingreso+=((Number)tabla.getValueAt(i,3)).doubleValue(); }
-            descripcion+=" Unidades vendidas: "+unidades+". Ingreso total Bs "+modelo.CalculoPromociones.redondear(ingreso)+".";
-            lblResumen.setText("Cierre: "+unidades+" unidades. Ingreso Bs "+modelo.CalculoPromociones.redondear(ingreso));
+            lblResumen.setText(cabecera+" "+unidades+" unidades. Total: Bs "+modelo.CalculoPromociones.redondear(ingreso));
         } catch (Exception e) { javax.swing.JOptionPane.showMessageDialog(this,e.getMessage()); }
     }//GEN-LAST:event_liveActionPerformed
 

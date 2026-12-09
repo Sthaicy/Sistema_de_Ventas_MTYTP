@@ -119,7 +119,7 @@ public class CuponDAO {
 
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             boolean guardado=sentencia.executeUpdate()>0;
-            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","cupones",0,sql);
+            if (guardado) integracion.DatosSistema.auditar(conexion,"MODIFICAR","cupones",cupon.getIdCupon(),cupon.getCodigo());
             return guardado;
         } catch (Exception e) {
             System.out.println("Error al modificar cupón: " + e.getMessage());
@@ -136,7 +136,7 @@ public class CuponDAO {
             sentencia.setInt(1, idCupon);
             integracion.Sesion.exigir("COMERCIAL","ADMINISTRADOR");
             boolean guardado=sentencia.executeUpdate()>0;
-            if (guardado) integracion.DatosSistema.auditar(conexion,"GUARDAR","cupones",0,sql);
+            if (guardado) integracion.DatosSistema.auditar(conexion,"DESACTIVAR","cupones",idCupon,"Cupón desactivado");
             return guardado;
         } catch (Exception e) {
             System.out.println("Error al desactivar cupón: " + e.getMessage());
