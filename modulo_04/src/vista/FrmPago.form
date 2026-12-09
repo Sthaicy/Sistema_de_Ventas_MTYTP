@@ -95,7 +95,7 @@
   <SubComponents>
     <Component class="javax.swing.JLabel" name="lblAyuda">
       <Properties>
-        <Property name="text" type="java.lang.String" value="Pago simulado. Cupón opcional; pulse Calcular antes de confirmar." />
+        <Property name="text" type="java.lang.String" value="Cupón opcional; pulse Calcular antes de confirmar." />
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="14" style="0" />
         </Property>
@@ -133,9 +133,9 @@
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
           <StringArray count="3">
-            <StringItem index="0" value="TRANSFERENCIA_SIMULADA" />
-            <StringItem index="1" value="EFECTIVO_SIMULADO" />
-            <StringItem index="2" value="QR_SIMULADO" />
+            <StringItem index="0" value="TRANSFERENCIA" />
+            <StringItem index="1" value="EFECTIVO" />
+            <StringItem index="2" value="QR" />
           </StringArray>
         </Property>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -149,7 +149,7 @@
     <Component class="javax.swing.JTextField" name="txtTransaccion">
       <Properties>
         <Property name="text" type="java.lang.String" value="" />
-        <Property name="toolTipText" type="java.lang.String" value="Número de transacción de pago simulado" />
+        <Property name="toolTipText" type="java.lang.String" value="Número de transacción de pago" />
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
           <Font name="Segoe UI" size="14" style="0" />
         </Property>

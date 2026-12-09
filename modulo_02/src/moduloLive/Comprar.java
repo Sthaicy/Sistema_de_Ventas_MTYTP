@@ -46,7 +46,7 @@ public class Comprar extends javax.swing.JFrame {
         this.idUsuario = idUsuario;
         this.precioUnitario = precioUnitario;
         this.ventanaUsuario = ventanaUsuario;
-  
+        bloquearVentanaUsuario();
         cargarProducto();
         jTextField2.setText(String.format("%.2f", precioUnitario));
         jTextField3.setText(String.valueOf(stock));
@@ -85,7 +85,24 @@ public class Comprar extends javax.swing.JFrame {
         }
     }
     
+    private void bloquearVentanaUsuario() {
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowOpened(java.awt.event.WindowEvent e) {
+                if (ventanaUsuario != null) {
+                    ventanaUsuario.setEnabled(false);
+                }
+            }
 
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (ventanaUsuario != null) {
+                    ventanaUsuario.setEnabled(true);
+                    ventanaUsuario.toFront();
+                }
+            }
+        });
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

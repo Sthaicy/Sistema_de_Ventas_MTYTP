@@ -23,13 +23,9 @@ public class FrmReportes extends javax.swing.JFrame {
         lblCanal = new javax.swing.JLabel("Canal:");
         lblTipo = new javax.swing.JLabel("Reporte:");
         lblNumero = new javax.swing.JLabel("N.º venta o live:");
-        lblFiltros = new javax.swing.JLabel();
-        lblFiltros.setText("Fechas AAAA-MM-DD. Categoría y canal se aplican a todas las consultas.");
         txtDesde = new javax.swing.JTextField();
-        txtDesde.setToolTipText("Fecha inicial AAAA-MM-DD");
         txtDesde.setText("");
         txtHasta = new javax.swing.JTextField();
-        txtHasta.setToolTipText("Fecha final AAAA-MM-DD");
         txtHasta.setText("");
         cmbCategoria = new javax.swing.JComboBox<>();
         cmbCategoria.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"0 - Todas las categorías"}));
@@ -41,7 +37,6 @@ public class FrmReportes extends javax.swing.JFrame {
         btnConsultar.setText("Consultar");
         btnConsultar.addActionListener(this::consultarActionPerformed);
         lblResumen = new javax.swing.JLabel();
-        lblResumen.setText("Totales por canal");
         tabla = new javax.swing.JTable();
         scrolltabla = new javax.swing.JScrollPane();
         scrolltabla.setViewportView(tabla);
@@ -49,7 +44,6 @@ public class FrmReportes extends javax.swing.JFrame {
         btnExportar.setText("Guardar reporte");
         btnExportar.addActionListener(this::exportarActionPerformed);
         txtNumero = new javax.swing.JTextField();
-        txtNumero.setToolTipText("Número de venta o live");
         txtNumero.setText("");
         btnVenta = new javax.swing.JButton();
         btnVenta.setText("Comprobante de venta");
@@ -62,7 +56,6 @@ public class FrmReportes extends javax.swing.JFrame {
         btnVolver.addActionListener(this::volverActionPerformed);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Reportes y comprobantes");
-        lblFiltros.setFont(new java.awt.Font("Segoe UI", 0, 14));
         txtDesde.setFont(new java.awt.Font("Segoe UI", 0, 14));
         txtHasta.setFont(new java.awt.Font("Segoe UI", 0, 14));
         cmbCategoria.setFont(new java.awt.Font("Segoe UI", 0, 14));
@@ -88,7 +81,6 @@ public class FrmReportes extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addGap(18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
-                    .addComponent(lblFiltros, 0, 820, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(10)
@@ -130,8 +122,6 @@ public class FrmReportes extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGap(18)
-                .addComponent(lblFiltros, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(10)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtDesde, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -224,7 +214,6 @@ public class FrmReportes extends javax.swing.JFrame {
     private javax.swing.JLabel lblCanal;
     private javax.swing.JLabel lblTipo;
     private javax.swing.JLabel lblNumero;
-    private javax.swing.JLabel lblFiltros;
     private javax.swing.JTextField txtDesde;
     private javax.swing.JTextField txtHasta;
     private javax.swing.JComboBox<String> cmbCategoria;

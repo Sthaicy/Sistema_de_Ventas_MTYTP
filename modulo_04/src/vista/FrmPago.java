@@ -14,7 +14,7 @@ public class FrmPago extends javax.swing.JDialog {
         super(padre, true);
         this.lineas=lineas; this.cliente=cliente; this.live=live; this.envio=envio;
         initComponents();
-        txtTransaccion.setText("SIM-"+System.currentTimeMillis());
+        txtTransaccion.setText("PAGO-"+System.currentTimeMillis());
         setLocationRelativeTo(padre);
         calcularActionPerformed(null);
     }
@@ -26,7 +26,7 @@ public class FrmPago extends javax.swing.JDialog {
         lblMetodo = new javax.swing.JLabel("Método de pago:");
         lblTransaccion = new javax.swing.JLabel("N.º transacción:");
         lblAyuda = new javax.swing.JLabel();
-        lblAyuda.setText("Pago simulado. Cupón opcional; pulse Calcular antes de confirmar.");
+        lblAyuda.setText("Cupón opcional; pulse Calcular antes de confirmar.");
         txtCupon = new javax.swing.JTextField();
         txtCupon.setToolTipText("Código de cupón opcional");
         txtCupon.setText("");
@@ -36,9 +36,9 @@ public class FrmPago extends javax.swing.JDialog {
         lblTotal = new javax.swing.JLabel();
         lblTotal.setText("Subtotal / descuento / envío / total");
         cmbMetodo = new javax.swing.JComboBox<>();
-        cmbMetodo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"TRANSFERENCIA_SIMULADA","EFECTIVO_SIMULADO","QR_SIMULADO"}));
+        cmbMetodo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] {"TRANSFERENCIA","EFECTIVO","QR"}));
         txtTransaccion = new javax.swing.JTextField();
-        txtTransaccion.setToolTipText("Número de transacción de pago simulado");
+        txtTransaccion.setToolTipText("Número de transacción de pago");
         txtTransaccion.setText("");
         lblMonto = new javax.swing.JLabel();
         lblMonto.setText("Monto pagado en Bs");

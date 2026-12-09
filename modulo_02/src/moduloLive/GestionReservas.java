@@ -37,10 +37,13 @@ public class GestionReservas extends javax.swing.JFrame {
         
         this.idLive = idLive;
         this.idUsuario = idUsuario;
-        
+        jTable1.setDefaultEditor(Object.class, null);
+        jTextField1.setEditable(false);
         GestionLive gestion = new GestionLive();
         gestion.actualizarReservas();
+
         cargarReservas();
+        cargarUsuario();
     }
     
     void cargarReservas() {
@@ -175,7 +178,27 @@ public class GestionReservas extends javax.swing.JFrame {
             return 0;
         }
     }
-    
+    private void cargarUsuario() {
+        String sql = "SELECT nombre, apellido FROM usuarios WHERE id_usuario = ?";
+
+        try (Connection cn = integracion.ConexionSistema.conectar();
+             PreparedStatement ps = cn.prepareStatement(sql)) {
+
+            ps.setInt(1, idUsuario);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    jTextField1.setText(
+                        rs.getString("nombre") + " " +
+                        rs.getString("apellido")
+                    );
+                }
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
+        }
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -220,6 +243,7 @@ public class GestionReservas extends javax.swing.JFrame {
 
         jTextField1.setBorder(javax.swing.BorderFactory.createTitledBorder("NOMBRE DE USUARIO"));
 
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel1.setText("GESTION DE RESERVAS");
 
         jButton4.setText("REFRESCAR");
@@ -263,7 +287,7 @@ public class GestionReservas extends javax.swing.JFrame {
                 .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton1)
                     .addComponent(jButton2)

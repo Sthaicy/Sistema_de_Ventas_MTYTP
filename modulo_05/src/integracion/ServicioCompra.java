@@ -159,7 +159,7 @@ public class ServicioCompra {
     private static int guardar(Connection cn,ArrayList<LineaCompra> lineas,int cliente,Integer live,
     String modalidad,String retira,String ci,Integer horario,String cupon,String metodo,
     String transaccion,double pagado) throws SQLException {
-        if (transaccion.trim().isEmpty()) throw new SQLException("Escriba un número de transacción simulado.");
+        if (transaccion.trim().isEmpty()) throw new SQLException("Escriba un número de transacción.");
         ResultadoCompra r=new CalculoPromociones().calcular(cn,lineas,cliente,live,cupon,envio(cn,modalidad));
         if (CalculoPromociones.redondear(pagado)!=r.total) throw new SQLException("El monto pagado debe coincidir con el total actualizado: "+r.total);
         int modalidadId;

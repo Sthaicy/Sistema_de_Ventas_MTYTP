@@ -18,23 +18,19 @@ import javax.swing.table.DefaultTableModel;
  */
 public class MOVIMIENTOSSTOCK extends javax.swing.JFrame {
     DefaultTableModel model;
-Connection conn;
-Statement sent;  
+    Connection conn;
+    Statement sent;
     ArrayList<Integer> idsProductos = new ArrayList<>();
-    ArrayList<Integer> idsUsuarios = new ArrayList<>();
+
     ArrayList<Integer> idsCajas = new ArrayList<>();
-    /**
-     * Creates new form MOVIMIENTOSSTOCK
-     */
+
     public MOVIMIENTOSSTOCK() {
         initComponents();
         conn=Mysql.getConnection();
         cargarProductos();
-        cargarUsuarios();
+        cargarUsuario();
         cargarCajas();
-        int seleccionado=idsUsuarios.indexOf(integracion.Sesion.idUsuario);
-        if (seleccionado>=0) jComboBox3.setSelectedIndex(seleccionado);
-        jComboBox3.setEnabled(false);
+
     }
 
     
@@ -68,35 +64,30 @@ Statement sent;
         }
     }
     
-    void cargarUsuarios() {
-        String sql = "SELECT id_usuario, nombre "
-                + "FROM usuarios "
-                + "WHERE activo = TRUE "
-                + "ORDER BY nombre";
+    void cargarUsuario() {
+        String sql = "SELECT nombre FROM usuarios WHERE id_usuario = ?";
 
         try {
             PreparedStatement ps = conn.prepareStatement(sql);
+            ps.setInt(1, integracion.Sesion.idUsuario);
+
             ResultSet rs = ps.executeQuery();
 
-            jComboBox3.removeAllItems();
-            idsUsuarios.clear();
-
-            jComboBox3.addItem("Seleccione un usuario");
-            idsUsuarios.add(-1);
-
-            while (rs.next()) {
-                idsUsuarios.add(rs.getInt("id_usuario"));
-                jComboBox3.addItem(rs.getString("nombre"));
+            if (rs.next()) {
+                jTextField3.setText(rs.getString("nombre"));
             }
+
+            jTextField3.setEditable(false);
 
             rs.close();
             ps.close();
 
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this,
-                    "Error al cargar usuarios: " + e.getMessage());
+                    "Error al cargar usuario: " + e.getMessage());
         }
     }
+
     void cargarCajas() {
         String sql = "SELECT id_caja, numero_guia FROM cajas "
                 + "ORDER BY id_caja";
@@ -150,12 +141,12 @@ Statement sent;
         jLabel5 = new javax.swing.JLabel();
         jTextField2 = new javax.swing.JTextField();
         jLabel6 = new javax.swing.JLabel();
-        jComboBox3 = new javax.swing.JComboBox<>();
         jLabel7 = new javax.swing.JLabel();
         jComboBox4 = new javax.swing.JComboBox<>();
         jButton1 = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
         btnVolver = new javax.swing.JButton();
+        jTextField3 = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -173,11 +164,7 @@ Statement sent;
 
         jLabel5.setText("Motivo ");
 
-        jTextField2.setText("jTextField2");
-
         jLabel6.setText("Usuario ");
-
-        jComboBox3.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Usuario 1 ", "Usuario 2", "Usuario 3" }));
 
         jLabel7.setText("Caja");
 
@@ -224,13 +211,13 @@ Statement sent;
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jComboBox4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addComponent(jLabel1)
                                 .addComponent(jComboBox2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
-                                .addComponent(jTextField2))))
+                                .addComponent(jTextField2))
+                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(65, 65, 65)
                         .addComponent(jButton2)
@@ -262,7 +249,7 @@ Statement sent;
                 .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6)
-                    .addComponent(jComboBox3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(24, 24, 24)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
@@ -311,15 +298,13 @@ Statement sent;
         // TODO add your handling code here:
         jComboBox1.setSelectedIndex(0);
 
-jComboBox2.setSelectedIndex(0);
+    jComboBox2.setSelectedIndex(0);
 
-jTextField1.setText("");
+    jTextField1.setText("");
 
-jTextField2.setText("");
+    jTextField2.setText("");
 
-jComboBox3.setSelectedIndex(0);
-
-jComboBox4.setSelectedIndex(0);
+    jComboBox4.setSelectedIndex(0);
 
 JOptionPane.showMessageDialog(this,
         "Campos limpiados correctamente");
@@ -370,7 +355,6 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JButton jButton2;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
-    private javax.swing.JComboBox<String> jComboBox3;
     private javax.swing.JComboBox<String> jComboBox4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -381,5 +365,6 @@ JOptionPane.showMessageDialog(this,
     private javax.swing.JLabel jLabel7;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
+    private javax.swing.JTextField jTextField3;
     // End of variables declaration//GEN-END:variables
 }

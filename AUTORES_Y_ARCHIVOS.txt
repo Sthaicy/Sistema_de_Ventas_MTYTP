@@ -1,0 +1,295 @@
+*************************************************************************
+ARCHIVO DE CONTROL DE AUTORÍA
+GRUPO: 5
+INTEGRANTES:
+- AGUILAR BORRAS CARMEN
+- GUZMÁN OROZCO BENJAMIN JHONNY
+- AQUINO NOGALES FERNANDO RODRIGO
+- BUSTAMANTE ESCOBAR JHOSSELIN STHAICY
+
+-------------------------------------------------------------------------
+MÓDULO 01: INVENTARIO Y LOGÍSTICA
+AUTOR: AGUILAR BORRAS CARMEN
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- modulo_01/src/InventarioLogistica/CAJA.java: Registro de recepción de cajas y proveedor de origen.
+- modulo_01/src/InventarioLogistica/CATEGORIA.java: Registro de categorías de productos y stock mínimo.
+- modulo_01/src/InventarioLogistica/CONEXION.java: Acceso a la conexión compartida desde inventario.
+- modulo_01/src/InventarioLogistica/DETALLECAJA.java: Registro de productos, cantidades y discrepancias de una caja.
+- modulo_01/src/InventarioLogistica/MOVIMIENTOSSTOCK.java: Registro de entradas, salidas y mermas con el usuario conectado.
+- modulo_01/src/InventarioLogistica/PRODUCTOS1.java: Registro, consulta y modificación de productos, precios e imágenes.
+- modulo_01/src/InventarioLogistica/PROVEEDORES.java: Registro de proveedores y sus datos de contacto.
+- modulo_01/src/InventarioLogistica/USUARIOS.java: Formulario original de registro de usuarios de inventario.
+- modulo_01/src/inicioSesion/MenuAlmacen.java: Menú de acceso a las funciones de inventario y logística.
+
+FORMULARIOS NETBEANS:
+- modulo_01/src/InventarioLogistica/CAJA.form: Diseño visual de NetBeans asociado a CAJA.java.
+- modulo_01/src/InventarioLogistica/CATEGORIA.form: Diseño visual de NetBeans asociado a CATEGORIA.java.
+- modulo_01/src/InventarioLogistica/DETALLECAJA.form: Diseño visual de NetBeans asociado a DETALLECAJA.java.
+- modulo_01/src/InventarioLogistica/MOVIMIENTOSSTOCK.form: Diseño visual de NetBeans asociado a MOVIMIENTOSSTOCK.java.
+- modulo_01/src/InventarioLogistica/PRODUCTOS1.form: Diseño visual de NetBeans asociado a PRODUCTOS1.java.
+- modulo_01/src/InventarioLogistica/PROVEEDORES.form: Diseño visual de NetBeans asociado a PROVEEDORES.java.
+- modulo_01/src/InventarioLogistica/USUARIOS.form: Diseño visual de NetBeans asociado a USUARIOS.java.
+- modulo_01/src/inicioSesion/MenuAlmacen.form: Diseño visual de NetBeans asociado a MenuAlmacen.java.
+
+BASE DE DATOS:
+Responsable: AGUILAR BORRAS CARMEN.
+- categorias: Clasificación de productos y stock mínimo.
+- proveedores: Datos de proveedores de inventario.
+- cajas: Recepción de mercadería por proveedor.
+- detalle_caja: Productos, cantidades y discrepancias de cada caja.
+- productos: Catálogo de productos, categoría, precios e imágenes.
+- movimientos_stock: Entradas, salidas y mermas del inventario.
+- puntos_entrega: Lugares de entrega; relación logística con la tienda.
+- horarios_entrega: Fechas, horarios y capacidad de entrega; relación con pedidos.
+Trabajo compartido: Fernando, vínculo de puntos y horarios con pedidos; Carmen, su estructura de logística.
+
+SCRIPT DE DATOS:
+- base_datos/02_insertar_datos.sql: Decoración y adornos para el hogar. Responsable: AGUILAR BORRAS CARMEN.
+- Inventario: 3 proveedores (ID 16 al 18), 30 cajas y 20 productos (DEC-001 al DEC-020), con categorías, detalles de cajas y movimientos de ingreso correspondientes.
+- Compras: 40 por tienda y 40 por live; dos compras por cada producto en cada canal, con fechas distribuidas entre octubre y diciembre de 2026.
+- Lives: 10 transmisiones históricas, con sus productos, precios, cantidades y apartados.
+- Clientes: 4 clientes del bloque, con sus compras, carritos, reservas e historial.
+- Promociones: 2 promociones, 1 cupón, 1 regla y 8 usos del cupón; relaciones con los productos y categorías de su grupo.
+- Pedidos y entregas: detalles, pagos, modalidades, horarios, cambios de estado, salidas de stock y devoluciones por cancelación de las compras del bloque.
+- Auditoría: registros de acceso, programación y cierre de lives, reservas, ventas y cambios de estado correspondientes al bloque.
+
+-------------------------------------------------------------------------
+MÓDULO 02: GESTIÓN DE LIVES
+AUTOR: GUZMÁN OROZCO BENJAMIN JHONNY
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- modulo_02/src/inicioSesion/MenuAnfitrion.java: Menú de acceso a programación, gestión y consulta de lives.
+- modulo_02/src/moduloLive/Comprar.java: Compra individual de un producto del live mediante el pago compartido.
+- modulo_02/src/moduloLive/ComprarReserva.java: Confirmación de compra de un apartado vigente.
+- modulo_02/src/moduloLive/DirectosAnf.java: Consulta y acceso a los lives del anfitrión.
+- modulo_02/src/moduloLive/DirectosUsuario.java: Consulta de lives disponibles para el cliente.
+- modulo_02/src/moduloLive/GestionLive.java: Actualización de reservas, consulta de disponibilidad y finalización de lives.
+- modulo_02/src/moduloLive/GestionReservas.java: Consulta y gestión de apartados; muestra el usuario conectado.
+- modulo_02/src/moduloLive/HistorialDirectos.java: Consulta de lives anteriores y acceso a sus resultados.
+- modulo_02/src/moduloLive/Live.java: Programación del live y selección de productos, cantidades y precios.
+- modulo_02/src/moduloLive/Reservar.java: Apartado temporal de un producto con cantidad y plazo de reserva.
+- modulo_02/src/moduloLive/ResumenLive.java: Consulta de productos y resultados de ventas de un live.
+- modulo_02/src/moduloLive/VentasLiveAnf.java: Seguimiento de productos, ventas e ingresos del live para el anfitrión.
+- modulo_02/src/moduloLive/VentasLiveUsuario.java: Catálogo de productos del live y acceso a compra o reserva.
+
+FORMULARIOS NETBEANS:
+- modulo_02/src/inicioSesion/MenuAnfitrion.form: Diseño visual de NetBeans asociado a MenuAnfitrion.java.
+- modulo_02/src/moduloLive/Comprar.form: Diseño visual de NetBeans asociado a Comprar.java.
+- modulo_02/src/moduloLive/ComprarReserva.form: Diseño visual de NetBeans asociado a ComprarReserva.java.
+- modulo_02/src/moduloLive/DirectosAnf.form: Diseño visual de NetBeans asociado a DirectosAnf.java.
+- modulo_02/src/moduloLive/DirectosUsuario.form: Diseño visual de NetBeans asociado a DirectosUsuario.java.
+- modulo_02/src/moduloLive/GestionReservas.form: Diseño visual de NetBeans asociado a GestionReservas.java.
+- modulo_02/src/moduloLive/HistorialDirectos.form: Diseño visual de NetBeans asociado a HistorialDirectos.java.
+- modulo_02/src/moduloLive/Live.form: Diseño visual de NetBeans asociado a Live.java.
+- modulo_02/src/moduloLive/Reservar.form: Diseño visual de NetBeans asociado a Reservar.java.
+- modulo_02/src/moduloLive/ResumenLive.form: Diseño visual de NetBeans asociado a ResumenLive.java.
+- modulo_02/src/moduloLive/VentasLiveAnf.form: Diseño visual de NetBeans asociado a VentasLiveAnf.java.
+- modulo_02/src/moduloLive/VentasLiveUsuario.form: Diseño visual de NetBeans asociado a VentasLiveUsuario.java.
+
+BASE DE DATOS:
+Responsable: GUZMÁN OROZCO BENJAMIN JHONNY.
+- lives: Programación, anfitrión y estado de transmisiones.
+- live_productos: Productos, cantidades y precios asignados al live.
+- apartados: Reservas de productos del live y su vencimiento.
+- usuarios: Cuentas de acceso de todos los módulos.
+- roles: Roles disponibles para los menús y autorizaciones.
+- usuario_roles: Asignación de roles a cada cuenta.
+- auditoria: Bitácora de acciones de usuarios de los módulos.
+- ventas: Cabecera de ventas de live y tienda, cliente, canal y total.
+Trabajo compartido: Benjamin, cuentas, roles y ventas LIVE; Fernando, ventas TIENDA y vínculo de clientes; JHOSSELIN STHAICY, consulta de auditoría y reportes de ventas.
+
+SCRIPT DE DATOS:
+- base_datos/02_insertar_datos.sql: Cocina y utensilios domésticos. Responsable: GUZMÁN OROZCO BENJAMIN JHONNY.
+- Inventario: 3 proveedores (ID 19 al 21), 30 cajas y 20 productos (COC-001 al COC-020), con categorías, detalles de cajas y movimientos de ingreso correspondientes.
+- Compras: 40 por tienda y 40 por live; dos compras por cada producto en cada canal, con fechas distribuidas entre octubre y diciembre de 2026.
+- Lives: 10 transmisiones históricas, con sus productos, precios, cantidades y apartados.
+- Clientes: 4 clientes del bloque, con sus compras, carritos, reservas e historial.
+- Promociones: 2 promociones, 1 cupón, 1 regla y 8 usos del cupón; relaciones con los productos y categorías de su grupo.
+- Pedidos y entregas: detalles, pagos, modalidades, horarios, cambios de estado, salidas de stock y devoluciones por cancelación de las compras del bloque.
+- Auditoría: registros de acceso, programación y cierre de lives, reservas, ventas y cambios de estado correspondientes al bloque.
+
+-------------------------------------------------------------------------
+MÓDULO 03: TIENDA VIRTUAL, CLIENTES Y PEDIDOS
+AUTOR: AQUINO NOGALES FERNANDO RODRIGO
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- modulo_03/src/TiendaVirtual/CarritoGUI.java: Carrito, cantidades, modalidad de entrega y confirmación de compra.
+- modulo_03/src/TiendaVirtual/CatalogoGUI.java: Catálogo de productos disponibles y agregado al carrito.
+- modulo_03/src/TiendaVirtual/FrmPedidos.java: Consulta y gestión de pedidos, estados e historial de entrega.
+- modulo_03/src/TiendaVirtual/HistorialGUI.java: Historial de compras del cliente y detalle de productos vendidos.
+- modulo_03/src/TiendaVirtual/ItemCarrito.java: Modelo de producto, precio y cantidad de un elemento del carrito.
+- modulo_03/src/TiendaVirtual/MyConnection.java: Acceso a la conexión compartida desde la tienda virtual.
+- modulo_03/src/TiendaVirtual/Producto.java: Archivo original conservado; actualmente contiene el paquete y comentarios, sin clase implementada.
+- modulo_03/src/inicioSesion/MenuCliente.java: Menú del cliente para catálogo, lives e historial de compras.
+- modulo_03/src/inicioSesion/MenuTienda.java: Menú de atención de tienda y gestión de pedidos.
+
+FORMULARIOS NETBEANS:
+- modulo_03/src/TiendaVirtual/CarritoGUI.form: Diseño visual de NetBeans asociado a CarritoGUI.java.
+- modulo_03/src/TiendaVirtual/CatalogoGUI.form: Diseño visual de NetBeans asociado a CatalogoGUI.java.
+- modulo_03/src/TiendaVirtual/FrmPedidos.form: Diseño visual de NetBeans asociado a FrmPedidos.java.
+- modulo_03/src/TiendaVirtual/HistorialGUI.form: Diseño visual de NetBeans asociado a HistorialGUI.java.
+- modulo_03/src/inicioSesion/MenuCliente.form: Diseño visual de NetBeans asociado a MenuCliente.java.
+- modulo_03/src/inicioSesion/MenuTienda.form: Diseño visual de NetBeans asociado a MenuTienda.java.
+
+BASE DE DATOS:
+Responsable: AQUINO NOGALES FERNANDO RODRIGO.
+- clientes: Datos de compradores y vínculo con la cuenta de acceso.
+- carritos: Carritos activos y su estado de conversión a compra.
+- detalle_carrito: Productos, cantidades y precios del carrito.
+- pedidos: Importes, modalidad, estado y datos de retiro del pedido.
+- detalle_pedidos: Productos e importes del pedido.
+- historial_estado_pedido: Cambios de estado y usuario que realiza la acción.
+- modalidades_entrega: Opciones de recojo, depósito y punto con horario.
+- parametros_sistema: Configuración de reserva, envío y permanencia en depósito.
+Trabajo compartido: Benjamin, TIEMPO_APARTADO; Fernando, COSTO_ENVIO y DIAS_DEPOSITO, modalidades y flujo de pedidos.
+
+SCRIPT DE DATOS:
+- base_datos/02_insertar_datos.sql: Textiles para el hogar. Responsable: AQUINO NOGALES FERNANDO RODRIGO.
+- Inventario: 3 proveedores (ID 22 al 24), 30 cajas y 20 productos (TEX-001 al TEX-020), con categorías, detalles de cajas y movimientos de ingreso correspondientes.
+- Compras: 40 por tienda y 40 por live; dos compras por cada producto en cada canal, con fechas distribuidas entre octubre y diciembre de 2026.
+- Lives: 10 transmisiones históricas, con sus productos, precios, cantidades y apartados.
+- Clientes: 4 clientes del bloque, con sus compras, carritos, reservas e historial.
+- Promociones: 2 promociones, 1 cupón, 1 regla y 8 usos del cupón; relaciones con los productos y categorías de su grupo.
+- Pedidos y entregas: detalles, pagos, modalidades, horarios, cambios de estado, salidas de stock y devoluciones por cancelación de las compras del bloque.
+- Auditoría: registros de acceso, programación y cierre de lives, reservas, ventas y cambios de estado correspondientes al bloque.
+
+-------------------------------------------------------------------------
+MÓDULO 04: PROMOCIONES, CUPONES, PAGO Y REPORTES
+AUTOR: BUSTAMANTE ESCOBAR JHOSSELIN STHAICY
+-------------------------------------------------------------------------
+ARCHIVOS JAVA:
+- modulo_04/src/conexion/Conexion.java: Puente entre los DAO comerciales y la conexión central del sistema.
+- modulo_04/src/dao/CuponDAO.java: Registro, consulta, modificación y desactivación de cupones.
+- modulo_04/src/dao/PromocionDAO.java: Persistencia de promociones, productos/categorías asociados y selección de lives.
+- modulo_04/src/dao/ReglaPromocionDAO.java: Registro, consulta, modificación y eliminación de reglas de promociones.
+- modulo_04/src/dao/ReporteDAO.java: Consultas estadísticas, comprobantes de ventas y resumen de lives; conversión a tablas Swing.
+- modulo_04/src/inicioSesion/MenuComercial.java: Menú de promociones, cupones, reglas y reportes.
+- modulo_04/src/modelo/CalculoPromociones.java: Selección y cálculo de descuentos; validación y registro del uso de cupones.
+- modulo_04/src/modelo/Cupon.java: Modelo de código de cupón, límites, vigencia y promoción asociada.
+- modulo_04/src/modelo/LineaCompra.java: Datos compartidos de producto, categoría, cantidad, precio y descuento por línea.
+- modulo_04/src/modelo/Promocion.java: Modelo de configuración, vigencia, tipo, alcance y prioridad de una promoción.
+- modulo_04/src/modelo/PromocionCategoria.java: Modelo original de la asociación entre promoción y categoría.
+- modulo_04/src/modelo/PromocionProducto.java: Modelo original de la asociación entre promoción y producto.
+- modulo_04/src/modelo/ReglaPromocion.java: Modelo de la relación de prioridad o exclusión entre promociones.
+- modulo_04/src/modelo/ResultadoCompra.java: Subtotal, descuento, envío, total y cupón del cálculo de compra.
+- modulo_04/src/sistemaventas/SistemaVentas.java: Archivo original con main vacío; el inicio integrado se realiza en LoginUsuario.
+- modulo_04/src/vista/FrmCupones.java: Formulario de configuración y administración de cupones.
+- modulo_04/src/vista/FrmPago.java: Diálogo compartido de cálculo de descuentos y aceptación del pago de demostración.
+- modulo_04/src/vista/FrmPromociones.java: Formulario de administración de promociones y sus productos o categorías.
+- modulo_04/src/vista/FrmReglasPromocion.java: Formulario de reglas entre promociones.
+- modulo_04/src/vista/FrmReportes.java: Filtros, reportes, comprobantes y resumen de live. Guardar reporte solo muestra una confirmación.
+
+FORMULARIOS NETBEANS:
+- modulo_04/src/inicioSesion/MenuComercial.form: Diseño visual de NetBeans asociado a MenuComercial.java.
+- modulo_04/src/vista/FrmCupones.form: Diseño visual de NetBeans asociado a FrmCupones.java.
+- modulo_04/src/vista/FrmPago.form: Diseño visual de NetBeans asociado a FrmPago.java.
+- modulo_04/src/vista/FrmPromociones.form: Diseño visual de NetBeans asociado a FrmPromociones.java.
+- modulo_04/src/vista/FrmReglasPromocion.form: Diseño visual de NetBeans asociado a FrmReglasPromocion.java.
+- modulo_04/src/vista/FrmReportes.form: Diseño visual de NetBeans asociado a FrmReportes.java.
+
+BASE DE DATOS:
+Responsable: BUSTAMANTE ESCOBAR JHOSSELIN STHAICY.
+- promociones: Tipo, alcance, vigencia y configuración del descuento.
+- promocion_productos: Productos elegibles y cantidades necesarias para combos.
+- promocion_categorias: Categorías elegibles de cada promoción.
+- cupones: Códigos, límites y vigencia de cupones.
+- reglas_promocion: Relaciones de prioridad o exclusión entre promociones.
+- uso_cupones: Consumos de cupones por cliente y venta.
+- pagos: Referencia, método e importe del pago del pedido.
+- detalle_ventas: Productos, cantidades, precios, descuentos e importe neto de la venta.
+Trabajo compartido: Fernando, relación del pago y detalle de venta con el pedido; JHOSSELIN STHAICY, descuentos, cupones, importes y reportes.
+
+SCRIPT DE DATOS:
+- base_datos/02_insertar_datos.sql: Organización y limpieza del hogar. Responsable: BUSTAMANTE ESCOBAR JHOSSELIN STHAICY.
+- Inventario: 3 proveedores (ID 25 al 27), 30 cajas y 20 productos (ORG-001 al ORG-020), con categorías, detalles de cajas y movimientos de ingreso correspondientes.
+- Compras: 40 por tienda y 40 por live; dos compras por cada producto en cada canal, con fechas distribuidas entre octubre y diciembre de 2026.
+- Lives: 10 transmisiones históricas, con sus productos, precios, cantidades y apartados.
+- Clientes: 4 clientes del bloque, con sus compras, carritos, reservas e historial.
+- Promociones: 2 promociones, 1 cupón, 1 regla y 8 usos del cupón; relaciones con los productos y categorías de su grupo.
+- Pedidos y entregas: detalles, pagos, modalidades, horarios, cambios de estado, salidas de stock y devoluciones por cancelación de las compras del bloque.
+- Auditoría: registros de acceso, programación y cierre de lives, reservas, ventas y cambios de estado correspondientes al bloque.
+
+-------------------------------------------------------------------------
+MÓDULO 05: ACCESO, ADMINISTRACIÓN E INTEGRACIÓN
+RESPONSABLES
+-------------------------------------------------------------------------
+RESPONSABLE: AGUILAR BORRAS CARMEN
+ARCHIVOS JAVA:
+- modulo_05/src/Admin/AdminUsuarios.java: Administración de cuentas, roles y activación; tabla sin edición directa.
+- modulo_05/src/dba/Mysql.java: Adaptador JDBC utilizado por los módulos; delega en ConexionSistema.
+- modulo_05/src/integracion/Catalogos.java: Carga de selectores desde consultas SQL y selección de elementos por ID.
+- modulo_05/src/integracion/Stock.java: Bloqueo de productos, cálculo de existencias y registro de movimientos de stock.
+FORMULARIOS NETBEANS:
+- modulo_05/src/Admin/AdminUsuarios.form: Diseño visual de NetBeans asociado a AdminUsuarios.java.
+
+RESPONSABLE: GUZMÁN OROZCO BENJAMIN JHONNY
+ARCHIVOS JAVA:
+- modulo_05/src/inicioSesion/LoginUsuario.java: Inicio de sesión, validación de contraseña, carga de roles y apertura del menú correspondiente.
+- modulo_05/src/integracion/Actualizacion.java: Actualización periódica de vencimiento de apartados y estado de lives.
+- modulo_05/src/integracion/ProgramacionLive.java: Guardado de horario y productos del live con comprobación de disponibilidad.
+- modulo_05/src/integracion/Sesion.java: Identidad y rol de la sesión, vínculo de cliente y autorización de operaciones.
+FORMULARIOS NETBEANS:
+- modulo_05/src/inicioSesion/LoginUsuario.form: Diseño visual de NetBeans asociado a LoginUsuario.java.
+
+RESPONSABLE: AQUINO NOGALES FERNANDO RODRIGO
+ARCHIVOS JAVA:
+- modulo_05/src/Admin/FrmParametros.java: Administración de parámetros, puntos y horarios de entrega.
+- modulo_05/src/inicioSesion/registro.java: Registro de cuentas de cliente y vinculación entre usuarios, roles y clientes.
+- modulo_05/src/integracion/ServicioCompra.java: Operaciones transaccionales de compra de carrito/live, reservas, pago, detalles y uso de cupón.
+  Parte de AQUINO NOGALES FERNANDO RODRIGO: carrito(), envio(), comprarCarrito(), guardar(), insertarDetalle(), historial() y comprobarHorario(): compras de tienda, pedidos y entrega.
+  Parte de GUZMÁN OROZCO BENJAMIN JHONNY: productoLive(), comprarLive(), bloquearLive(), disponibleLive() y reservar(): compras y apartados del live.
+  Parte de BUSTAMANTE ESCOBAR JHOSSELIN STHAICY: dentro de guardar(): integración con CalculoPromociones, comprobación del total, registro del pago y registrarUso() del cupón.
+- modulo_05/src/integracion/ServicioPedidos.java: Listado, historial, avance de estado y cancelación de pedidos.
+FORMULARIOS NETBEANS:
+- modulo_05/src/Admin/FrmParametros.form: Diseño visual de NetBeans asociado a FrmParametros.java.
+- modulo_05/src/inicioSesion/registro.form: Diseño visual de NetBeans asociado a registro.java.
+
+RESPONSABLE: BUSTAMANTE ESCOBAR JHOSSELIN STHAICY
+ARCHIVOS JAVA:
+- modulo_05/src/Admin/FrmAuditoria.java: Consulta de la bitácora de acciones del sistema.
+- modulo_05/src/inicioSesion/MenuAdmin.java: Menú de acceso a usuarios, parámetros, auditoría y funciones de los módulos.
+  Parte de BUSTAMANTE ESCOBAR JHOSSELIN STHAICY: acceso a auditoría, promociones y reportes.
+  Parte de AGUILAR BORRAS CARMEN: navegación de administración de cuentas y acceso a inventario.
+- modulo_05/src/integracion/ConexionSistema.java: Conexión central a MariaDB mediante config.properties.
+  Parte de BUSTAMANTE ESCOBAR JHOSSELIN STHAICY: centralización de la conexión JDBC.
+  Parte de AQUINO NOGALES FERNANDO RODRIGO: lectura de config.properties y uso de la conexión desde tienda y servicios comunes.
+- modulo_05/src/integracion/DatosSistema.java: Lectura de parámetros, registro de auditoría y recuperación de claves generadas.
+  Parte de BUSTAMANTE ESCOBAR JHOSSELIN STHAICY: auditar(): registro de acciones para la bitácora.
+  Parte de AGUILAR BORRAS CARMEN: parametro() y clave(): lectura de parámetros y recuperación de identificadores generados.
+FORMULARIOS NETBEANS:
+- modulo_05/src/Admin/FrmAuditoria.form: Diseño visual de NetBeans asociado a FrmAuditoria.java.
+- modulo_05/src/inicioSesion/MenuAdmin.form: Diseño visual de NetBeans asociado a MenuAdmin.java.
+
+-------------------------------------------------------------------------
+ARCHIVOS COMUNES (TRABAJO GRUPAL)
+-------------------------------------------------------------------------
+- base_datos/01_crear_base_de_datos.sql: Script único de creación de 32 tablas, función de stock, vista del catálogo, disparadores y catálogos iniciales. Trabajo grupal, con las responsabilidades de tablas indicadas en cada módulo.
+- base_datos/02_insertar_datos.sql: Carga de datos de inventario, compras y entregas. Las partes de cada integrante se detallan en su módulo y se identifican con su nombre dentro del script.
+- Datos compartidos del script de carga: cuentas y roles, fichas de clientes, configuración general, puntos de entrega, historial original de auditoría y los lives y horarios disponibles al cargar la base. Trabajo grupal.
+- Los detalles, pagos, movimientos de stock, usos de cupones, historiales y auditorías de cada compra pertenecen al bloque del integrante que tiene asignado su grupo de productos.
+- Función f_stock_disponible: Carmen, existencias y movimientos; Benjamin, cantidades comprometidas en lives.
+- Vista vw_catalogo_productos: Carmen, datos y stock del producto; Fernando, consumo desde el catálogo de tienda.
+- Disparadores auditoria_sin_edicion y auditoria_sin_borrado: Benjamin, protección de la tabla; JHOSSELIN STHAICY, revisión de la bitácora.
+- config.properties: Configuración compartida de servidor y base de datos. Responsables: Fernando y JHOSSELIN STHAICY.
+- .vscode/settings.json: Rutas de fuentes y bibliotecas para VS Code. Responsables: Carmen y Fernando.
+- .gitignore: Exclusión de compilados y configuración local. Responsable: Carmen.
+- Modulos/build.xml: Archivo de construcción de Ant generado por NetBeans. Configuración del grupo.
+- Modulos/manifest.mf: Manifiesto utilizado al empaquetar el proyecto. Configuración del grupo.
+- Modulos/nbproject/project.xml: Registro del proyecto y sus carpetas de fuentes. Configuración del grupo.
+- Modulos/nbproject/project.properties: Configuración de fuentes, bibliotecas, JDK y clase principal. Configuración del grupo.
+- Modulos/nbproject/build-impl.xml: Implementación de construcción generada por NetBeans. Configuración del grupo.
+- Modulos/nbproject/genfiles.properties: Control de archivos generados por NetBeans. Configuración del grupo.
+- Modulos/nbproject/private/config.properties, private.properties y private.xml: Configuración local generada por NetBeans; sin asignación de autoría de lógica del sistema.
+- Modulos/lib/mysql-connector-j-9.4.0.jar y Modulos/lib/jcalendar-1.4.jar: Bibliotecas externas de terceros; el grupo configura su uso, no es autor de su código.
+Los .class y las carpetas build/dist son resultados de compilación; no se contabilizan como código fuente escrito por los integrantes.
+
+-------------------------------------------------------------------------
+RESUMEN DE RESPONSABILIDADES
+-------------------------------------------------------------------------
+- AGUILAR BORRAS CARMEN: módulo 01 completo; 4 archivos Java y 1 formulario como responsable principal del módulo 05; 8 tablas como responsable principal de base de datos; bloque de datos de decoración y adornos para el hogar en 02_insertar_datos.sql.
+- GUZMÁN OROZCO BENJAMIN JHONNY: módulo 02 completo; 4 archivos Java y 1 formulario como responsable principal del módulo 05; 8 tablas como responsable principal de base de datos; bloque de datos de cocina y utensilios domésticos en 02_insertar_datos.sql.
+- AQUINO NOGALES FERNANDO RODRIGO: módulo 03 completo; 4 archivos Java y 2 formularios como responsable principal del módulo 05; 8 tablas como responsable principal de base de datos; bloque de datos de textiles para el hogar en 02_insertar_datos.sql.
+- BUSTAMANTE ESCOBAR JHOSSELIN STHAICY: módulo 04 completo; 4 archivos Java y 2 formularios como responsable principal del módulo 05; 8 tablas como responsable principal de base de datos; bloque de datos de organización y limpieza del hogar en 02_insertar_datos.sql.
+
+*************************************************************************

@@ -494,7 +494,7 @@ public class CarritoGUI extends javax.swing.JFrame {
             if (!pago.confirmado) return;
             int venta=integracion.ServicioCompra.comprarCarrito(idCarritoActual,idClienteActual,modalidad,nombre,ci,horario,
                     pago.getCupon(),pago.getMetodo(),pago.getTransaccion(),pago.getMonto());
-            JOptionPane.showMessageDialog(this,"Pedido confirmado y pago simulado registrado. Venta #"+venta);
+            JOptionPane.showMessageDialog(this,"Pedido confirmado y pago registrado. Venta #"+venta);
             if (catalogoPadre!=null) catalogoPadre.actualizarTabla();
             dispose();
         } catch (Exception e) { JOptionPane.showMessageDialog(this,e.getMessage()); }

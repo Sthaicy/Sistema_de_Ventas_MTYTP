@@ -44,6 +44,7 @@ public class Reservar extends javax.swing.JFrame {
         this.idUsuario = idUsuario;
         this.precioUnitario = precioUnitario;
         this.ventanaUsuario = ventanaUsuario;
+        bloquearVentanaUsuario();
         GestionLive gestion = new GestionLive();
         gestion.actualizarReservas();
         int stock = gestion.verificarStock(idLive, idProducto);
@@ -111,14 +112,14 @@ public class Reservar extends javax.swing.JFrame {
         return minutos;
     }
     void configurarTiempo() {
-    int minutosRestantes = obtenerMinutosRestantes();
+        int minutosRestantes = obtenerMinutosRestantes();
 
-    if (minutosRestantes < 1) {
-        JOptionPane.showMessageDialog(this,
-                "No queda tiempo suficiente para realizar una reserva.");
-        dispose();
-        return;
-    }
+        if (minutosRestantes < 1) {
+            JOptionPane.showMessageDialog(this,
+                    "No queda tiempo suficiente para realizar una reserva.");
+            dispose();
+            return;
+        }
         int defecto=15;
         try { defecto=(int)integracion.DatosSistema.parametro(conn,"TIEMPO_APARTADO",15); }
         catch (Exception e) { System.out.println(e.getMessage()); }
@@ -129,7 +130,24 @@ public class Reservar extends javax.swing.JFrame {
                     valorInicial, 1,minutosRestantes,1);
         jSpinner2.setModel(modelo);
     }
+    private void bloquearVentanaUsuario() {
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowOpened(java.awt.event.WindowEvent e) {
+                if (ventanaUsuario != null) {
+                    ventanaUsuario.setEnabled(false);
+                }
+            }
 
+            @Override
+            public void windowClosed(java.awt.event.WindowEvent e) {
+                if (ventanaUsuario != null) {
+                    ventanaUsuario.setEnabled(true);
+                    ventanaUsuario.toFront();
+                }
+            }
+        });
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

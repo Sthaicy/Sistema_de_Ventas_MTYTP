@@ -36,6 +36,7 @@ public class VentasLiveUsuario extends javax.swing.JFrame {
         conn=Mysql.getConnection();
         this.idLive = idLive;
         this.idUsuario = idUsuario;
+        jTable1.setDefaultEditor(Object.class, null);
         GestionLive gestion = new GestionLive();
         
         cargarAnfitrion();
@@ -46,6 +47,8 @@ public class VentasLiveUsuario extends javax.swing.JFrame {
         
         jTextField4.setEditable(false);
         jTextField5.setEditable(false);
+
+
     }
     
     
